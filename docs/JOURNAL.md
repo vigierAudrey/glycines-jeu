@@ -550,3 +550,9 @@ Trois lignes par session : ce qui a été fait, ce qui reste à surveiller, la p
 - **Fait** : bloc « 🔑 Mon code de reprise » encadré en jaune, code en gros ; sur l'écran d'accueil sous les matières, replié tout en haut des listes de missions (code dans le titre), et rappelé dans « Mon bilan ». Vérifié à 390 px et sur ordinateur. Publié.
 - **À surveiller** : les élèves notent-ils leur code ?
 - **Prochaine tâche** : 5.2 (Bloc 1), en attente des cours.
+
+## 14/12/2026 · Version en ligne avec comptes élèves (D-041)
+
+- **Fait** : serveur PocketBase (`serveur/` : base, règles d'accès, contrôle de version, déploiement Caddy et Docker), connexion élève et synchronisation (`src/ui/compte.ts`, `src/regles/compte.ts`), page `suivi.html` (création des comptes et cartes, nouveau mot de passe, import des anciens bilans, niveaux par compétence), publication vers la branche `en-ligne`. `pnpm verifier` OK (14 tests de plus), droits d'accès 20/20, parcours complet dans Chromium 14/14 (élèves fictifs), vu à 390 px et 1280 px.
+- **À surveiller** : liste de classe reçue avec 20 élèves (ordre alphabétique, s'arrête à la lettre P) : la suite est peut-être coupée. Prévenir l'établissement (données d'élèves). Les ordinateurs du lycée : penser à « Se déconnecter » en fin de séance.
+- **Prochaine tâche** : reprendre la feuille de route (5.2 Bloc 1, en attente des séances).

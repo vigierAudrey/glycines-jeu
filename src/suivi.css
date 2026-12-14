@@ -1,0 +1,29 @@
+/* Suivi des élèves (suivi.html) : complète enseignante.css. */
+.suivi .actions label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.petit.fort { background: #7b5ea7; border-color: #7b5ea7; color: #fff; font-weight: 700; }
+.connexion-suivi, .ajout { display: grid; gap: 10px; max-width: 460px; }
+.connexion-suivi label, .ajout label { display: grid; gap: 4px; font-weight: 600; }
+.connexion-suivi input, .ajout input, .ajout textarea { min-height: 44px; padding: 6px 10px; font: inherit; border: 2px solid #d9d3e3; border-radius: 10px; width: 100%; box-sizing: border-box; }
+.mdp { position: relative; display: block; }
+.mdp input { padding-right: 56px; }
+.mdp .petit { position: absolute; right: 2px; top: 0; background: none; border: 0; }
+.messages .ok { color: #2f6d47; }
+.tableau-eleves td, .tableau-eleves th { white-space: nowrap; }
+.apercu { columns: 2; }
+
+/* Cartes de connexion : 8 par page A4, à découper. */
+.cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+.carte { border: 2px dashed #7b5ea7; border-radius: 12px; padding: 10px 14px; background: #faf8fd; break-inside: avoid; }
+.carte p { margin: 4px 0; }
+.carte__titre { font-weight: 700; color: #7b5ea7; }
+.carte__nom { font-weight: 700; font-size: 1.05rem; }
+.carte__code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.3rem; letter-spacing: 0.04em; }
+
+@media print {
+  .impression-cartes .suivi > :not(.cartes-zone), .impression-cartes .cartes-zone > :not(.cartes) { display: none; }
+  .impression-cartes .suivi { max-width: none; padding: 0; }
+  .impression-cartes .cartes { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .impression-cartes .carte { background: none; height: 60mm; }
+  .impression-suivi .suivi > header .actions, .impression-suivi .suivi > section:not(.eleves):not(.bilans-classe), .impression-suivi .tableau-eleves td:last-child, .impression-suivi .tableau-eleves th:last-child { display: none; }
+  .impression-suivi .bilans-classe { display: block; }
+}

@@ -1,6 +1,7 @@
 // Sauvegarde de la progression dans le navigateur (localStorage) et bloc « code de reprise » de la liste des missions.
-// Rien ne quitte l'appareil : pas de compte, pas de réseau. Pour changer d'appareil, l'élève recopie son code.
-// Le calcul du code est dans src/regles/sauvegarde.ts.
+// Sans compte (GitHub Pages, développement) : rien ne quitte l'appareil ; pour changer d'appareil, l'élève recopie son code.
+// Version en ligne (glycines.blobsurf.com) : src/ui/compte.ts envoie en plus la progression sur le compte de l'élève
+// (`surChangement`, `donnees`, `remplacer`). Le calcul du code est dans src/regles/sauvegarde.ts.
 
 import type { Mission } from '../contenu/types';
 import type { Bilan } from '../regles/mission';
@@ -8,10 +9,12 @@ import { lireSequence } from '../regles/deblocage';
 import { decoderCode, encoderCode, enregistrerBilan, phraseIgnorees, type Progression } from '../regles/sauvegarde';
 import { lireFichierBilan } from '../regles/bilanClasse';
 import { rappelsAMontrer, rappelsApresMission, type Rappel } from '../regles/consequences';
+import type { DonneesEnLigne } from '../regles/compte';
 
 const CLE = 'glycines-progression-v1';
 const CLE_SEQUENCE = 'glycines-sequence';
 const CLE_RAPPELS = 'glycines-rappels-v1'; // oublis à rappeler au début d'une prochaine mission (P.12)
+const CLE_DATES = 'glycines-dates-v1'; // date (ms) de la dernière fois que chaque mission a été finie (fusion entre appareils)
 
 // Le stockage peut être interdit (navigation privée, réglages du navigateur) : le jeu marche quand même, sans mémoire.
 function lire(): Progression {
@@ -52,10 +55,27 @@ export interface SuiviProgression {
   progression: () => Progression;
   /** Rappels d'oublis venus d'autres missions : rendus une seule fois, puis effacés. */
   prendreRappels: (idMission: string) => Rappel[];
+  /** Version en ligne : progression et dates, à envoyer sur le compte de l'élève. */
+  donnees: () => DonneesEnLigne;
+  /** Version en ligne : remplace la progression de cet appareil (après fusion avec le compte). */
+  remplacer: (donnees: DonneesEnLigne) => void;
+  /** Ordinateur partagé : efface la progression de cet appareil (changement d'élève, déconnexion). */
+  effacer: () => void;
+  /** Appelée après chaque changement (mission finie, reprise par code ou fichier). */
+  surChangement: (rappel: () => void) => void;
 }
 
 export function suivreProgression(missions: Mission[]): SuiviProgression {
   let progression = lire();
+  let dates: Record<string, number> = {};
+  try {
+    const lues: unknown = JSON.parse(lireTexte(CLE_DATES) ?? '{}');
+    if (lues && typeof lues === 'object') dates = lues as Record<string, number>;
+  } catch {
+    // valeur abîmée : dates inconnues (le serveur gagne en cas de doute)
+  }
+  const ecrireDates = () => ecrireTexte(CLE_DATES, JSON.stringify(dates));
+  let changement: () => void = () => {};
   let rappels: Rappel[] = [];
   try {
     const lus: unknown = JSON.parse(lireTexte(CLE_RAPPELS) ?? '[]');
@@ -113,6 +133,7 @@ export function suivreProgression(missions: Mission[]): SuiviProgression {
       progression = { ...progression, ...lue };
       ecrire(progression);
       messageReprise = `Progression reprise. ${phraseIgnorees(ignorees)}`.trim();
+      changement();
       rafraichir();
     };
     formulaire.addEventListener('submit', (evenement) => {
@@ -145,6 +166,7 @@ export function suivreProgression(missions: Mission[]): SuiviProgression {
       progression = { ...progression, ...lu.bilan.progression };
       ecrire(progression);
       messageReprise = `Progression reprise. ${lu.avertissement ?? ''}`.trim();
+      changement();
       rafraichir();
     });
 
@@ -167,11 +189,14 @@ export function suivreProgression(missions: Mission[]): SuiviProgression {
     enregistrer: (bilan) => {
       progression = enregistrerBilan(progression, bilan);
       ecrire(progression);
+      dates = { ...dates, [bilan.mission]: Date.now() };
+      ecrireDates();
       const mission = missions.find((m) => m.id === bilan.mission);
       if (mission) {
         rappels = rappelsApresMission(rappels, mission, bilan.parcours);
         ecrireTexte(CLE_RAPPELS, JSON.stringify(rappels));
       }
+      changement();
     },
     prendreRappels: (idMission) => {
       const montres = rappelsAMontrer(rappels, idMission);
@@ -185,6 +210,24 @@ export function suivreProgression(missions: Mission[]): SuiviProgression {
     },
     blocCode,
     progression: () => progression,
+    donnees: () => ({ progression, dates }),
+    remplacer: (d) => {
+      progression = d.progression;
+      dates = d.dates;
+      ecrire(progression);
+      ecrireDates();
+    },
+    effacer: () => {
+      progression = {};
+      dates = {};
+      rappels = [];
+      ecrire(progression);
+      ecrireDates();
+      ecrireTexte(CLE_RAPPELS, '[]');
+    },
+    surChangement: (rappel) => {
+      changement = rappel;
+    },
     sequenceVue: () => sequence,
     changerSequence: (s) => {
       sequence = lireSequence(s) ?? sequence;

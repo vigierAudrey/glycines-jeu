@@ -36,7 +36,9 @@ self.addEventListener('activate', (evenement) => {
 
 self.addEventListener('fetch', (evenement) => {
   const requete = evenement.request;
-  if (requete.method !== 'GET' || new URL(requete.url).origin !== location.origin) return;
+  const adresse = new URL(requete.url);
+  // Jamais le serveur des comptes (/api/) : la progression doit toujours être fraîche.
+  if (requete.method !== 'GET' || adresse.origin !== location.origin || adresse.pathname.startsWith('/api/')) return;
 
   const estPage = requete.mode === 'navigate';
   evenement.respondWith(

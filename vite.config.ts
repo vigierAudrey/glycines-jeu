@@ -7,9 +7,9 @@ export default defineConfig({
     target: 'es2022',
     // Three.js pèse ~600 ko : on relève le seuil d'avertissement pour ne pas polluer la sortie.
     chunkSizeWarningLimit: 900,
-    // Deux pages : le jeu (index.html) et la page enseignante (enseignante.html).
+    // Trois pages : le jeu (index.html), la page enseignante (enseignante.html) et le suivi des élèves en ligne (suivi.html).
     rollupOptions: {
-      input: { jeu: 'index.html', enseignante: 'enseignante.html' },
+      input: { jeu: 'index.html', enseignante: 'enseignante.html', suivi: 'suivi.html' },
     },
   },
   test: {

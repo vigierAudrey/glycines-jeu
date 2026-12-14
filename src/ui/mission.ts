@@ -45,6 +45,8 @@ export interface LiensMission {
   progression?: () => Progression;
   /** Mode classe (?classe) : la correction attend le bouton « Révéler », pour laisser la classe débattre (P.14). */
   modeClasse?: boolean;
+  /** Version en ligne : l'élève connecté, pour pré-remplir son nom dans « Mon bilan ». */
+  identite?: () => Eleve | undefined;
 }
 
 export interface InterfaceMission {
@@ -851,6 +853,15 @@ export function monterMissions(racine: HTMLElement, theatre: Theatre, contenu: C
       fenetre.querySelector<HTMLElement>('.nom-manquant')!.hidden = complet;
     };
     fenetre.querySelector('.identite-bilan')?.addEventListener('input', verifierNom);
+    // Version en ligne : le nom de l'élève connecté est déjà écrit (il peut le corriger).
+    const connu = liens.identite?.();
+    if (connu) {
+      for (const [champ, valeur] of Object.entries(connu)) {
+        const entree = fenetre.querySelector<HTMLInputElement>(`.identite-bilan input[name="${champ}"]`);
+        if (entree && !entree.value) entree.value = valeur;
+      }
+      verifierNom();
+    }
   };
   // Identité tapée dans « Mon bilan » (vide si rien n'est tapé). Rien n'est gardé après la fermeture.
   const eleveTape = (): Eleve => {

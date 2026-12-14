@@ -159,6 +159,16 @@ Le jeu construit (`dist/`) est un simple dossier de fichiers : n'importe quel h�
 
 Rien n'est publié tant qu'on ne lance pas le workflow à la main. Seules les missions `valide` sont visibles dans la version publiée.
 
+## Version en ligne (glycines.blobsurf.com, D-041)
+
+Le même jeu, servi par le serveur d'Audrey avec des **comptes élèves**. Sans serveur (GitHub Pages, `pnpm dev`), rien de ce qui suit ne s'active.
+
+- **Serveur** (`serveur/`) : PocketBase dans Docker derrière le Caddy déjà en place. `pb_migrations/` = la base : `eleves` (identifiant, prénom, nom, classe, dernière activité ; aucun e-mail) et `progressions` (une par élève : `data = { progression, dates }`, `rev` = version). `pb_hooks/` = deux envois simultanés : le second est refusé (409) et l'appareil refusionne ; dernière activité notée. `deploiement/` = Docker, Caddy, mise à jour par cron depuis la branche `en-ligne`.
+- **Jeu** : `src/ui/compte.ts` vérifie qu'un serveur répond (`/api/health`), demande la connexion avant la liste des missions (pas en mode classe), puis fusionne la progression de l'appareil et celle du compte après chaque mission et chaque reprise. Ordinateur partagé : la déconnexion efface la progression de l'appareil ; un appareil d'un autre élève repart de la sienne. Logique pure dans `src/regles/compte.ts` (identifiants, mots de passe, fusion, reconnaissance d'un bilan).
+- **Suivi** (`suivi.html`, `src/suivi.ts`) : l'enseignante se connecte avec son compte administrateur. Création des comptes à partir de la liste collée depuis l'ENT, cartes à imprimer (les mots de passe ne s'affichent qu'à ce moment), nouveau mot de passe, import des anciens .json, niveaux par compétence (mêmes tableaux que la page enseignante) et export CSV.
+- **Le service worker ne met jamais `/api/` en cache.**
+- **Tests du serveur** : `serveur/tests/lancer.sh` (PocketBase local, port 8092, sert `dist/`), puis `python3 serveur/tests/regles_test.py` (droits d'accès) et `node serveur/tests/parcours.mjs` (parcours complet dans Chromium, élèves fictifs).
+
 ## Commandes
 
 | Commande | Effet |

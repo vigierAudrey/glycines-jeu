@@ -17,6 +17,7 @@ import { creerBulle } from './ui/bulle';
 import { monterInterface } from './ui/interface';
 import { monterMissions } from './ui/mission';
 import { suivreProgression } from './ui/progression';
+import { brancherCompte, serveurDisponible, type CompteEleve } from './ui/compte';
 import { brancherVoix } from './ui/voix';
 
 const contenu = chargerContenu();
@@ -64,7 +65,10 @@ const progression = suivreProgression(contenu.missions);
 // Mode classe (?classe dans l'adresse) : grands caractères pour le vidéoprojecteur, correction cachée jusqu'à « Révéler ».
 const modeClasse = new URLSearchParams(location.search).has('classe');
 document.documentElement.classList.toggle('mode-classe', modeClasse);
+// Version en ligne : l'élève connecté (voir plus bas). Sans serveur (GitHub Pages), il reste vide.
+let compte: CompteEleve | undefined;
 const missions = monterMissions(racineInterface, theatre, contenu, {
+  identite: () => compte?.identite(),
   surFin: progression.enregistrer,
   sequenceVue: progression.sequenceVue,
   changerSequence: progression.changerSequence,
@@ -74,7 +78,11 @@ const missions = monterMissions(racineInterface, theatre, contenu, {
   prendreRappels: progression.prendreRappels,
   progression: progression.progression,
   modeClasse,
-  basDeListe: () => progression.blocCode(() => missions.ouvrirListe()),
+  basDeListe: () => {
+    const bloc = progression.blocCode(() => missions.ouvrirListe());
+    if (compte) bloc.prepend(compte.bloc()); // version en ligne : qui est connecté, et se déconnecter
+    return bloc;
+  },
   allerVersZone: (idZone) => {
     const zone = trouverZone(plan, idZone);
     if (zone && allerVers) {
@@ -114,8 +122,13 @@ ecouterTouchers(theatre, personnages.children, ({ personnage, sol }) => {
 
 // Au lancement, l'écran d'accueil propose les missions, sauf si le lien de la page enseignante désigne une mission
 // (index.html?mission=m12) : elle démarre directement.
+// Version en ligne (glycines.blobsurf.com) : l'élève se connecte d'abord, et sa progression suit son compte.
+// Pas en mode classe (vidéoprojecteur de l'enseignante), ni sur GitHub Pages (pas de serveur).
 const missionDemandee = new URLSearchParams(location.search).get('mission');
-if (!missionDemandee || !missions.ouvrirMission(missionDemandee)) missions.ouvrirListe(true);
+void (async () => {
+  if (!modeClasse && (await serveurDisponible())) compte = await brancherCompte(racineInterface, progression);
+  if (!missionDemandee || !missions.ouvrirMission(missionDemandee)) missions.ouvrirListe(true);
+})();
 
 // Version publiée : un service worker garde une copie du jeu pour jouer sans réseau (public/sw.js).
 // Pas en développement : il garderait d'anciennes versions des fichiers pendant qu'on les modifie.
