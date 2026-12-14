@@ -1,0 +1,157 @@
+{
+  "id": "m143-pse-employeur-et-salarie",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Le Code du travail : qui doit faire quoi ?",
+  "duree_min": 10,
+  "sequence_requise": "S4",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-C2",
+      "critere": "Repérer dans le Code du travail les dispositions réglementaires de l’employeur et du salarié en matière de santé et sécurité au travail."
+    }
+  ],
+  "situation": "Premier mois de contrat aux Glycines. Une dalle du couloir est descellée et une collègue a trébuché dessus hier. Un collègue vous dit : « La sécurité, c'est l'affaire de la direction, pas la nôtre. »",
+  "objectif_eleve": "Repérer ce que le Code du travail impose à l'employeur et au salarié en santé et sécurité.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S4-01 (« Les acteurs de prévention à l'intérieur de l'entreprise ») : document B (articles L. 4121-1 et L. 4122-1), « Je retiens », vrai ou faux. m30 évalue les acteurs internes ; cette mission évalue les obligations du Code du travail. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "qui",
+      "type": "tri",
+      "consigne": "D'après le Code du travail, à qui revient chaque obligation ?",
+      "document": {
+        "titre": "Code du travail (extraits)",
+        "lignes": [
+          "Art. L. 4121-1 : l'employeur prend les mesures nécessaires pour assurer la sécurité et protéger la santé des salariés.",
+          "Art. L. 4122-1 : chaque salarié prend soin de sa santé et de sa sécurité, et de celles des autres personnes concernées par son travail."
+        ]
+      },
+      "categories": [
+        {
+          "id": "employeur",
+          "libelle": "Employeur"
+        },
+        {
+          "id": "salarie",
+          "libelle": "Salarié"
+        }
+      ],
+      "elements": [
+        {
+          "id": "mesures",
+          "texte": "Prendre les mesures pour assurer la sécurité et protéger la santé des salariés.",
+          "categorie": "employeur",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Article L. 4121-1."
+        },
+        {
+          "id": "du",
+          "texte": "Recenser les risques de chaque unité de travail dans le document unique.",
+          "categorie": "employeur",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Le document unique est rédigé par l'employeur."
+        },
+        {
+          "id": "financer",
+          "texte": "Évaluer les risques et financer la prévention.",
+          "categorie": "employeur",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "L'employeur est responsable de la santé et de la sécurité des salariés."
+        },
+        {
+          "id": "soin",
+          "texte": "Prendre soin de sa santé et de sa sécurité, et de celles des autres.",
+          "categorie": "salarie",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Article L. 4122-1."
+        },
+        {
+          "id": "signaler",
+          "texte": "Signaler une situation dangereuse.",
+          "categorie": "salarie",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Chaque salarié est acteur de prévention : signaler protège tout le monde."
+        }
+      ]
+    },
+    {
+      "id": "vrai-faux",
+      "type": "selection",
+      "consigne": "Vrai ou faux ?",
+      "question": "Cochez les affirmations vraies.",
+      "elements": [
+        {
+          "id": "v1",
+          "texte": "L'employeur est responsable de la santé et de la sécurité des salariés.",
+          "attendu": true,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Vrai."
+        },
+        {
+          "id": "v2",
+          "texte": "Un salarié n'a pas à signaler un danger qu'il voit.",
+          "attendu": false,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Faux : il prend soin de sa sécurité et de celle des autres."
+        },
+        {
+          "id": "v3",
+          "texte": "Le salarié aussi a des obligations de sécurité.",
+          "attendu": true,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Vrai : article L. 4122-1."
+        }
+      ]
+    },
+    {
+      "id": "collegue",
+      "type": "decision",
+      "consigne": "Votre collègue : « La sécurité, c'est l'affaire de la direction, pas la nôtre. »",
+      "question": "Que répondez-vous ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "« La direction doit protéger notre santé, mais le Code du travail nous oblige aussi à prendre soin de notre sécurité et de celle des autres : je signale la dalle. »",
+          "points": {
+            "PSE-C2": 2
+          },
+          "retour": "Vous citez les deux obligations, employeur et salarié."
+        },
+        {
+          "decision": "agir",
+          "texte": "« Tu as raison, on ne peut rien faire. »",
+          "retour": "Le salarié a aussi des obligations (art. L. 4122-1)."
+        },
+        {
+          "decision": "adapter",
+          "texte": "« Je vais recoller la dalle moi-même. »",
+          "retour": "Ce n'est pas votre rôle : vous signalez, l'employeur prend les mesures."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Que dit l'article L. 4121-1 ? Et l'article L. 4122-1 ?",
+    "Pourquoi signaler la dalle fait-il partie de vos obligations ?"
+  ]
+}

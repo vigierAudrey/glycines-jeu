@@ -1,0 +1,111 @@
+{
+  "id": "m149-pse-mes-criteres-de-choix",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Un casque de scooter : quels critères d'abord ?",
+  "duree_min": 10,
+  "sequence_requise": "S6",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-D3",
+      "critere": "Hiérarchiser dans une situation donnée les critères de choix pour un produit en fonction de différents facteurs."
+    }
+  ],
+  "situation": "Votre collègue compare deux sites pour un casque de scooter. Site A : boutique connue, casque homologué à 89 €, mentions légales complètes, paiement par carte sécurisé. Site B : créé récemment, « même » casque à 39 €, aucune mention légale, paiement par virement uniquement.",
+  "objectif_eleve": "Classer ses critères de choix par ordre d'importance et justifier le produit retenu.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S6-05 (« Acheter en ligne sans se faire avoir ») : document B, activité 3 (classer les critères, justifier le site retenu), « Je retiens », lexique. m45 évalue les avantages et inconvénients du e-commerce ; cette mission évalue la hiérarchie des critères. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "critere",
+      "type": "qcm",
+      "consigne": "Lexique.",
+      "question": "Qu'est-ce qu'un critère de choix ?",
+      "options": [
+        {
+          "texte": "Un élément qui sert à comparer des produits : sécurité, prix, qualité, délai…",
+          "juste": true
+        },
+        {
+          "texte": "Le prix le plus bas, toujours."
+        },
+        {
+          "texte": "La publicité du site."
+        }
+      ],
+      "points": {
+        "PSE-D3": 1
+      },
+      "retour": "On compare plusieurs critères, puis on les classe."
+    },
+    {
+      "id": "classer",
+      "type": "ordre",
+      "consigne": "Classez ses critères, du plus important au moins important.",
+      "elements": [
+        {
+          "id": "paiement",
+          "texte": "Sécurité du paiement.",
+          "points": {
+            "PSE-D3": 1
+          }
+        },
+        {
+          "id": "fiabilite",
+          "texte": "Fiabilité du vendeur (mentions légales).",
+          "points": {
+            "PSE-D3": 1
+          }
+        },
+        {
+          "id": "homologation",
+          "texte": "Casque homologué.",
+          "points": {
+            "PSE-D3": 1
+          }
+        },
+        {
+          "id": "prix",
+          "texte": "Prix.",
+          "points": {
+            "PSE-D3": 1
+          }
+        }
+      ],
+      "retour": "Sécurité du paiement et fiabilité du vendeur d'abord, homologation, prix ensuite."
+    },
+    {
+      "id": "choix",
+      "type": "decision",
+      "consigne": "Il doit choisir.",
+      "question": "Quel site retient-il ?",
+      "choix": [
+        {
+          "decision": "adapter",
+          "texte": "Le site A : paiement sécurisé, vendeur identifié, casque homologué. Le prix passe après.",
+          "points": {
+            "PSE-D3": 2
+          },
+          "retour": "Votre choix suit la hiérarchie des critères."
+        },
+        {
+          "decision": "agir",
+          "texte": "Le site B : il coûte 50 € de moins.",
+          "retour": "Prix trop bas, virement, pas de mentions légales : signes d'arnaque."
+        },
+        {
+          "decision": "alerter",
+          "texte": "Le site B, mais en payant vite avant la fin du stock.",
+          "retour": "L'urgence artificielle est un signe d'arnaque."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Quel critère passe avant le prix pour un achat en ligne, et pourquoi ?",
+    "Comment justifier le choix du site A en deux critères ?"
+  ]
+}

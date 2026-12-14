@@ -164,6 +164,9 @@ Bilan : les 14 compétences ont toutes au moins une mission, mais seulement 31 c
 - [x] **E.7** 🧑‍🏫 Relire `m136` à `m139` (jeu avec `?brouillons`, ou page enseignante) et passer leur statut à `valide` : tant qu'elles sont en brouillon, les élèves ne les voient pas.
   Fait : validées par Audrey le 14/12/2026.
 
+- [x] **E.8** PSE : objectifs du programme jamais évalués (14/12/2026). 14 objectifs sur 42 n'étaient cités par aucune mission ; 11 sont traités dans les séances d'Audrey, d'où `m140` à `m150` (une mission par objectif, d'après S2-02, S3-01, S4-01, S4-03, S5-01, S5-02, S6-02, S6-03, S6-05, S6-06). En brouillon. Non traités dans les cours, donc non travaillés : enjeux de la santé et sécurité au travail, différence accident du travail et maladie professionnelle et jeunes travailleurs (C2). Objectifs évalués : 39 sur 42.
+- [ ] **E.9** 🧑‍🏫 Relire `m140` à `m150` et passer leur statut à `valide`.
+
 ## Phase 5 · Extensions
 
 - [x] **5.1** PSE du CAP (thématique C, la plus proche du métier en EHPAD), en sous-tâches :

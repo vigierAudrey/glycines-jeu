@@ -1,0 +1,146 @@
+{
+  "id": "m147-pse-decoder-le-contrat",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Le contrat d'assurance : ce qui est couvert, ou pas",
+  "duree_min": 10,
+  "sequence_requise": "S6",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-D1",
+      "critere": "Identifier les garanties et les clauses restrictives à partir d’un contrat ou d’extraits de contrat."
+    }
+  ],
+  "situation": "Votre collègue montre son contrat d'assurance habitation : garanties, franchise, exclusions… Il faut tout décoder avant qu'il ait un problème.",
+  "objectif_eleve": "Repérer les garanties, la cotisation, la franchise et les clauses d'exclusion, puis dire si un sinistre est indemnisé.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S6-03 : document A (extrait du contrat de Noa, devenu « votre collègue »), activité 2 (mini-cas), lexique. Complément, hors cours : le détail chiffré du dégât des eaux (900 € de dommages, d'où 750 € après la franchise, comme le cas 1 de votre séance). Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "contrat",
+      "type": "tri",
+      "consigne": "Rangez chaque ligne du contrat.",
+      "document": {
+        "titre": "Extrait du contrat · multirisque habitation, locataire",
+        "lignes": [
+          "Cotisation : 144 € par an (12 € par mois).",
+          "Garanties : incendie ; dégât des eaux ; vol avec effraction ; responsabilité civile vie privée ; bris de glace.",
+          "Franchise : 150 € par sinistre, à la charge de l'assuré.",
+          "Exclusions : vol sans effraction ; dommages causés volontairement ; dégâts survenus fenêtres laissées ouvertes en l'absence de l'assuré ; objets de valeur au-delà de 1 500 €."
+        ]
+      },
+      "categories": [
+        {
+          "id": "garantie",
+          "libelle": "Garantie (couvert)"
+        },
+        {
+          "id": "exclusion",
+          "libelle": "Clause d'exclusion (pas couvert)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "incendie",
+          "texte": "Incendie",
+          "categorie": "garantie",
+          "points": {
+            "PSE-D1": 1
+          },
+          "retour": "Une garantie du contrat."
+        },
+        {
+          "id": "vol-eff",
+          "texte": "Vol avec effraction",
+          "categorie": "garantie",
+          "points": {
+            "PSE-D1": 1
+          },
+          "retour": "Couvert : il y a effraction."
+        },
+        {
+          "id": "vol-sans",
+          "texte": "Vol sans effraction",
+          "categorie": "exclusion",
+          "points": {
+            "PSE-D1": 1
+          },
+          "retour": "Exclu par le contrat."
+        },
+        {
+          "id": "volontaire",
+          "texte": "Dommages causés volontairement",
+          "categorie": "exclusion",
+          "points": {
+            "PSE-D1": 1
+          },
+          "retour": "Exclu."
+        },
+        {
+          "id": "bris",
+          "texte": "Bris de glace",
+          "categorie": "garantie",
+          "points": {
+            "PSE-D1": 1
+          },
+          "retour": "Une garantie du contrat."
+        }
+      ]
+    },
+    {
+      "id": "franchise",
+      "type": "qcm",
+      "consigne": "Dégât des eaux : 900 € de dommages, couverts par une garantie.",
+      "question": "Combien votre collègue est-il indemnisé ?",
+      "options": [
+        {
+          "texte": "750 € : la franchise de 150 € reste à sa charge.",
+          "juste": true
+        },
+        {
+          "texte": "900 €."
+        },
+        {
+          "texte": "144 €, le montant de la cotisation."
+        }
+      ],
+      "points": {
+        "PSE-D1": 1
+      },
+      "retour": "La franchise est la somme qui reste à la charge de l'assuré lors d'un sinistre indemnisé."
+    },
+    {
+      "id": "fenetre",
+      "type": "decision",
+      "consigne": "Pendant son poste, il a laissé la fenêtre ouverte. Un voleur entre sans rien casser.",
+      "question": "Sera-t-il indemnisé ?",
+      "choix": [
+        {
+          "decision": "adapter",
+          "texte": "Non : vol sans effraction et fenêtre laissée ouverte en son absence sont deux clauses d'exclusion.",
+          "points": {
+            "PSE-D1": 2
+          },
+          "retour": "Ce sont les exclusions qui décident de l'indemnisation : on les lit avant de signer."
+        },
+        {
+          "decision": "agir",
+          "texte": "Oui : le vol est une garantie du contrat.",
+          "retour": "Seul le vol avec effraction est couvert."
+        },
+        {
+          "decision": "alerter",
+          "texte": "Oui, mais seulement la moitié.",
+          "retour": "Une exclusion signifie : pas d'indemnisation dans ce cas."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Quelle est la différence entre une garantie et une clause d'exclusion ?",
+    "Qu'est-ce qu'une franchise ?"
+  ]
+}

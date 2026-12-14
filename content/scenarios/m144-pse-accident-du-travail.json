@@ -1,0 +1,111 @@
+{
+  "id": "m144-pse-accident-du-travail",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Une entorse au travail : quelles démarches ?",
+  "duree_min": 10,
+  "sequence_requise": "S4",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-C2",
+      "critere": "Décrire les démarches nécessaires en vue de la déclaration d’un accident de travail."
+    }
+  ],
+  "situation": "En poussant le chariot de linge, votre collègue Karima se tord la cheville dans le couloir. Elle a mal, mais elle dit : « Je ne veux pas faire d'histoires. »",
+  "objectif_eleve": "Décrire qui signale l'accident du travail, à qui et dans quel délai, et ce qui se passe à la reprise.",
+  "note_pour_audrey": "Brouillon d'après vos séances PSE S4-01 (« Je retiens » : l'accident du travail se signale à l'employeur sous 24 heures, l'employeur le déclare sous 48 heures) et S4-03 (document C et mini-situation CCF de Karima : visite de reprise, visite à la demande). Complément, hors cours : l'entorse arrive pendant le travail (dans la séance, Karima reprend après l'arrêt). La différence entre accident du travail et maladie professionnelle et les règles des jeunes travailleurs ne sont pas dans vos séances : non travaillées. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "demarches",
+      "type": "ordre",
+      "consigne": "Remettez les démarches dans l'ordre.",
+      "elements": [
+        {
+          "id": "signaler",
+          "texte": "Karima signale l'accident à son employeur, au plus tard dans les 24 heures.",
+          "points": {
+            "PSE-C2": 1
+          }
+        },
+        {
+          "id": "declarer",
+          "texte": "L'employeur déclare l'accident du travail, sous 48 heures.",
+          "points": {
+            "PSE-C2": 1
+          }
+        },
+        {
+          "id": "arret",
+          "texte": "Si besoin, Karima est arrêtée.",
+          "points": {
+            "PSE-C2": 1
+          }
+        },
+        {
+          "id": "reprise",
+          "texte": "À la reprise, elle peut demander une visite au médecin du travail.",
+          "points": {
+            "PSE-C2": 1
+          }
+        }
+      ],
+      "retour": "La victime informe l'employeur sous 24 heures ; l'employeur déclare sous 48 heures."
+    },
+    {
+      "id": "pas-histoires",
+      "type": "decision",
+      "consigne": "Karima : « Je ne veux pas faire d'histoires, je n'en parle pas. »",
+      "question": "Que lui conseillez-vous ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "« Signale-le à l'employeur aujourd'hui : c'est un accident du travail, il doit être déclaré. »",
+          "points": {
+            "PSE-C2": 2
+          },
+          "retour": "Signaler sous 24 heures permet la déclaration et protège ses droits."
+        },
+        {
+          "decision": "agir",
+          "texte": "« Attends de voir si ça passe d'ici la semaine prochaine. »",
+          "retour": "Le délai pour informer l'employeur est de 24 heures."
+        },
+        {
+          "decision": "adapter",
+          "texte": "« Déclare-le toi-même à la Sécurité sociale, sans en parler à la direction. »",
+          "retour": "C'est l'employeur qui déclare l'accident, une fois informé."
+        }
+      ]
+    },
+    {
+      "id": "reprise",
+      "type": "qcm",
+      "consigne": "Karima reprend après 10 jours d'arrêt pour cet accident du travail. Elle a encore mal en fin de journée mais n'ose rien dire.",
+      "question": "La visite de reprise est-elle obligatoire ?",
+      "options": [
+        {
+          "texte": "Non, l'arrêt dure moins de 30 jours ; mais elle peut demander une visite au médecin du travail à tout moment.",
+          "juste": true
+        },
+        {
+          "texte": "Oui, toujours, quel que soit l'arrêt."
+        },
+        {
+          "texte": "Non, et elle n'a aucun moyen de voir le médecin du travail."
+        }
+      ],
+      "points": {
+        "PSE-C2": 1
+      },
+      "retour": "Visite de reprise obligatoire après au moins 30 jours d'arrêt pour accident du travail. Le médecin du travail, soumis au secret médical, peut proposer un aménagement de poste."
+    }
+  ],
+  "debriefing": [
+    "Qui informe qui, et dans quel délai, après un accident du travail ?",
+    "Que peut faire Karima si elle a encore mal à la reprise ?"
+  ]
+}

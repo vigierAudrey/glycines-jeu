@@ -1,0 +1,165 @@
+{
+  "id": "m140-pse-risque-du-secteur",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Gastro dans l'aile B : on en fait trop ?",
+  "duree_min": 10,
+  "sequence_requise": "S3",
+  "lieu": "poste-de-soins",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-C4",
+      "critere": "Repérer la prépondérance d’un risque spécifique à un secteur professionnel donné parmi un ensemble de risques."
+    }
+  ],
+  "situation": "Une épidémie de gastro-entérite touche l'aile B des Glycines. La directrice affiche une note : « Renforcement des précautions d'hygiène ». Une collègue soupire : « On en fait trop. »",
+  "objectif_eleve": "Repérer, avec les chiffres du secteur et le document unique, la place du risque biologique parmi les risques de votre métier.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S3-01 (« Le risque biologique, risque majeur du secteur ») : documents A et B, activités 1 et 2, « Je me teste », mini-situation CCF. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "chiffres",
+      "type": "selection",
+      "consigne": "Document A : les chiffres du secteur de l'aide et des soins à la personne.",
+      "document": {
+        "titre": "Document A · Chiffres et risques du secteur",
+        "lignes": [
+          "Environ 1 salarié sur 10, mais plus de 16 % des accidents du travail (données 2019).",
+          "Fréquence des accidents presque 3 fois plus élevée que dans les autres secteurs.",
+          "Principaux risques : activité physique et manutentions, chutes et glissades, risques infectieux (biologiques), risques psychosociaux.",
+          "Le personnel soignant et le personnel de nettoyage font partie des métiers exposés aux agents biologiques."
+        ]
+      },
+      "question": "Quelles informations montrent que votre métier est exposé aux risques ?",
+      "elements": [
+        {
+          "id": "seize",
+          "texte": "1 salarié sur 10, mais plus de 16 % des accidents du travail.",
+          "attendu": true,
+          "points": {
+            "PSE-C4": 1
+          },
+          "retour": "Le secteur compte beaucoup plus d'accidents que sa part de salariés."
+        },
+        {
+          "id": "trois",
+          "texte": "Une fréquence d'accidents presque 3 fois plus élevée qu'ailleurs.",
+          "attendu": true,
+          "points": {
+            "PSE-C4": 1
+          },
+          "retour": "Une information clé du document A."
+        },
+        {
+          "id": "exposes",
+          "texte": "Soignants et personnel de nettoyage sont exposés aux agents biologiques.",
+          "attendu": true,
+          "points": {
+            "PSE-C4": 1
+          },
+          "retour": "Votre métier fait partie des métiers exposés."
+        },
+        {
+          "id": "rien",
+          "texte": "Le secteur a moins d'accidents que la moyenne.",
+          "attendu": false,
+          "points": {
+            "PSE-C4": 1
+          },
+          "retour": "C'est l'inverse : presque 3 fois plus."
+        }
+      ]
+    },
+    {
+      "id": "duerp",
+      "type": "qcm",
+      "consigne": "Document B : extrait du document unique des Glycines (fictif). « Aile B : 12 résidents, épidémie de gastro-entérite en cours. Postes exposés : agents AAGA (change, aide au repas, entretien des chambres, linge). Niveau de risque biologique : ÉLEVÉ. »",
+      "question": "Pourquoi le risque biologique est-il un risque spécifique de votre métier ?",
+      "options": [
+        {
+          "texte": "Je travaille au contact de personnes fragiles, de linge, de surfaces et de liquides biologiques.",
+          "juste": true
+        },
+        {
+          "texte": "Parce que tous les métiers ont exactement les mêmes risques."
+        },
+        {
+          "texte": "Parce qu'il ne concerne que l'infirmière."
+        }
+      ],
+      "points": {
+        "PSE-C4": 2
+      },
+      "retour": "Le risque biologique est propre à votre métier : contact avec des personnes fragiles, du linge, des surfaces et des liquides biologiques. Il est élevé en période d'épidémie."
+    },
+    {
+      "id": "schema",
+      "type": "ordre",
+      "consigne": "Le change de Mme Rose pendant l'épidémie : remettez le schéma d'apparition du dommage dans l'ordre.",
+      "elements": [
+        {
+          "id": "danger",
+          "texte": "Danger : le virus présent dans les selles.",
+          "points": {
+            "PSE-C4": 1
+          }
+        },
+        {
+          "id": "situation",
+          "texte": "Situation dangereuse : le change sans gants.",
+          "points": {
+            "PSE-C4": 1
+          }
+        },
+        {
+          "id": "evenement",
+          "texte": "Événement dangereux : les mains contaminées portées au visage.",
+          "points": {
+            "PSE-C4": 1
+          }
+        },
+        {
+          "id": "dommage",
+          "texte": "Dommage : une gastro-entérite.",
+          "points": {
+            "PSE-C4": 1
+          }
+        }
+      ],
+      "retour": "Danger → situation dangereuse → événement dangereux → dommage. La prévention agit sur la situation dangereuse : sans exposition, pas de dommage."
+    },
+    {
+      "id": "collegue",
+      "type": "decision",
+      "consigne": "Votre collègue : « La gastro, ce n'est pas grave, pas besoin de gants pour un change. »",
+      "question": "Que lui répondez-vous ?",
+      "choix": [
+        {
+          "decision": "adapter",
+          "texte": "« Le change sans gants nous expose au virus : il peut nous contaminer et passer aux résidents fragiles. Gants et hygiène des mains coupent l'exposition. »",
+          "points": {
+            "PSE-C4": 2
+          },
+          "retour": "Vous utilisez le schéma : c'est la situation dangereuse qu'on supprime."
+        },
+        {
+          "decision": "agir",
+          "texte": "« Tu as raison, la directrice exagère. »",
+          "retour": "Le document unique classe ce risque ÉLEVÉ en période d'épidémie."
+        },
+        {
+          "decision": "alerter",
+          "texte": "« Ce n'est pas mon problème, fais comme tu veux. »",
+          "retour": "Chaque salarié prend soin de sa sécurité et de celle des autres."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Quels chiffres montrent que votre secteur est très exposé ?",
+    "Pourquoi le risque biologique est-il spécifique à votre métier ?",
+    "Sur quel élément du schéma agit la prévention ?"
+  ]
+}

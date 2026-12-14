@@ -1,0 +1,116 @@
+{
+  "id": "m146-pse-assurance-solidaire",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "D'où vient l'argent de l'assurance ?",
+  "duree_min": 10,
+  "sequence_requise": "S6",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-D1",
+      "critere": "Expliquer le principe de l’assurance comme fonctionnement solidaire."
+    }
+  ],
+  "situation": "Votre collègue vient d'assurer son studio près des Glycines : 144 € par an. « Si j'ai un dégât des eaux à 3 000 €, comment l'assureur peut-il me rembourser autant ? »",
+  "objectif_eleve": "Expliquer la mutualisation : les cotisations de tous paient les sinistres de quelques-uns.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S6-03 (« L'assurance : payer ensemble pour être protégé chacun ») : activité 1 (somme collectée et versée), « Je retiens », lexique. m43 évalue le caractère obligatoire ou facultatif ; cette mission évalue le principe solidaire. Complément, hors cours : le montant de 3 000 € dans la question du collègue. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "calcul",
+      "type": "qcm",
+      "consigne": "Un assureur collecte 1 440 000 € de cotisations. Cette année, il verse 480 000 € aux assurés qui ont eu un sinistre.",
+      "question": "D'où vient l'argent qui indemnise un assuré ?",
+      "options": [
+        {
+          "texte": "Des cotisations de tous les assurés.",
+          "juste": true
+        },
+        {
+          "texte": "Uniquement de la cotisation de l'assuré qui a eu le sinistre."
+        },
+        {
+          "texte": "De l'État, à chaque sinistre."
+        }
+      ],
+      "points": {
+        "PSE-D1": 2
+      },
+      "retour": "Les cotisations de tous paient les sinistres de quelques-uns : c'est la mutualisation."
+    },
+    {
+      "id": "mots",
+      "type": "association",
+      "consigne": "Reliez chaque mot à sa définition.",
+      "paires": [
+        {
+          "id": "mutualisation",
+          "terme": "Mutualisation",
+          "definition": "Les cotisations de tous les assurés servent à indemniser ceux qui subissent un sinistre.",
+          "points": {
+            "PSE-D1": 1
+          }
+        },
+        {
+          "id": "sinistre",
+          "terme": "Sinistre",
+          "definition": "Réalisation du risque couvert : incendie, dégât des eaux, vol, accident.",
+          "points": {
+            "PSE-D1": 1
+          }
+        },
+        {
+          "id": "rc",
+          "terme": "Responsabilité civile",
+          "definition": "Obligation de réparer les dommages que l'on cause aux autres.",
+          "points": {
+            "PSE-D1": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "principe",
+      "type": "ordre",
+      "consigne": "Remettez le fonctionnement de l'assurance dans l'ordre.",
+      "elements": [
+        {
+          "id": "cotisent",
+          "texte": "Tous les assurés paient une cotisation.",
+          "points": {
+            "PSE-D1": 1
+          }
+        },
+        {
+          "id": "collecte",
+          "texte": "L'assureur rassemble l'argent collecté.",
+          "points": {
+            "PSE-D1": 1
+          }
+        },
+        {
+          "id": "sinistre",
+          "texte": "Quelques assurés subissent un sinistre.",
+          "points": {
+            "PSE-D1": 1
+          }
+        },
+        {
+          "id": "indemnise",
+          "texte": "L'argent de tous les indemnise.",
+          "points": {
+            "PSE-D1": 1
+          }
+        }
+      ],
+      "retour": "L'assurance repose sur la mutualisation : c'est un fonctionnement solidaire."
+    }
+  ],
+  "debriefing": [
+    "Expliquez avec vos mots pourquoi l'assurance est « solidaire ».",
+    "Pourquoi l'assureur peut-il rembourser plus que ce qu'un assuré a payé ?"
+  ]
+}

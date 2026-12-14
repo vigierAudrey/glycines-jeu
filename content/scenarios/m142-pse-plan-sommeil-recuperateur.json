@@ -1,0 +1,137 @@
+{
+  "id": "m142-pse-plan-sommeil-recuperateur",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Le plan « sommeil récupérateur »",
+  "duree_min": 10,
+  "sequence_requise": "S5",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-A2",
+      "critere": "Proposer des mesures pour favoriser un sommeil récupérateur."
+    }
+  ],
+  "situation": "Votre collègue enchaîne un poste du soir (fin à 21 h 30) et un poste du matin (6 h). Vendredi, il a failli se tromper de chariot de soins et il a piqué du nez au volant.",
+  "objectif_eleve": "Proposer des mesures individuelles (hygiène du sommeil) et une mesure d'organisation du travail pour un sommeil récupérateur.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S5-02 (« Manquer de sommeil : quels risques pour moi et pour les résidents ? ») : journal de Noa (devenu « votre collègue »), activité 3 (plan « sommeil récupérateur »), « Je retiens », mini-situation CCF. m37 évalue les effets du manque de sommeil ; cette mission évalue les mesures. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "journal",
+      "type": "qcm",
+      "consigne": "Jeudi (poste du soir), il s'endort vers 1 h 15. Vendredi (poste de 6 h), il se lève à 4 h 45.",
+      "question": "Combien a-t-il dormi ?",
+      "options": [
+        {
+          "texte": "3 h 30, très en dessous des 7 heures recommandées.",
+          "juste": true
+        },
+        {
+          "texte": "7 heures, c'est suffisant."
+        },
+        {
+          "texte": "5 h 45."
+        }
+      ],
+      "points": {
+        "PSE-A2": 1
+      },
+      "retour": "Aucune habitude ne compense une nuit de 3 h 30 : il faut agir sur l'organisation aussi."
+    },
+    {
+      "id": "mesures",
+      "type": "selection",
+      "consigne": "Préparez son plan pour la veille d'un poste de 6 h.",
+      "question": "Quelles mesures retenez-vous ?",
+      "elements": [
+        {
+          "id": "tot",
+          "texte": "Se coucher dès le retour du poste du soir.",
+          "attendu": true,
+          "points": {
+            "PSE-A2": 1
+          },
+          "retour": "Pour garder le plus de sommeil profond possible."
+        },
+        {
+          "id": "ecrans",
+          "texte": "Couper les écrans une heure avant de dormir.",
+          "attendu": true,
+          "points": {
+            "PSE-A2": 1
+          },
+          "retour": "La lumière des écrans retarde l'endormissement."
+        },
+        {
+          "id": "excitants",
+          "texte": "Éviter café et alcool le soir.",
+          "attendu": true,
+          "points": {
+            "PSE-A2": 1
+          },
+          "retour": "La caféine et l'alcool perturbent le sommeil."
+        },
+        {
+          "id": "chambre",
+          "texte": "Dormir dans une chambre sombre et calme.",
+          "attendu": true,
+          "points": {
+            "PSE-A2": 1
+          },
+          "retour": "Une condition de l'hygiène du sommeil."
+        },
+        {
+          "id": "cafe",
+          "texte": "Boire un grand café pour tenir jusqu'au bout.",
+          "attendu": false,
+          "points": {
+            "PSE-A2": 1
+          },
+          "retour": "Un excitant ne remplace pas le sommeil et le perturbe ensuite."
+        },
+        {
+          "id": "serie",
+          "texte": "Regarder une série au lit pour se détendre.",
+          "attendu": false,
+          "points": {
+            "PSE-A2": 1
+          },
+          "retour": "Les écrans au lit retardent l'endormissement."
+        }
+      ]
+    },
+    {
+      "id": "organisation",
+      "type": "decision",
+      "consigne": "Il ne reste qu'une mesure à choisir, côté travail.",
+      "question": "Laquelle proposez-vous ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "Demander au planning d'éviter l'enchaînement poste du soir puis poste du matin.",
+          "points": {
+            "PSE-A2": 2
+          },
+          "retour": "Une mesure d'organisation : aucune habitude ne compense une nuit de 3 h 30."
+        },
+        {
+          "decision": "agir",
+          "texte": "Ne rien dire et compter sur le week-end pour récupérer.",
+          "retour": "La dette de sommeil s'accumule, et le risque d'erreur et d'accident reste."
+        },
+        {
+          "decision": "adapter",
+          "texte": "Faire une longue sieste de trois heures pendant la pause.",
+          "retour": "La sieste doit rester courte ; et elle ne règle pas le problème du planning."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Quelles mesures d'hygiène du sommeil retenez-vous la veille d'un poste du matin ?",
+    "Pourquoi une mesure d'organisation du travail est-elle aussi nécessaire ?"
+  ]
+}

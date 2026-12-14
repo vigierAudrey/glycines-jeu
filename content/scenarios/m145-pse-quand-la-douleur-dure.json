@@ -1,0 +1,185 @@
+{
+  "id": "m145-pse-quand-la-douleur-dure",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Quand la douleur revient : TMS",
+  "duree_min": 10,
+  "sequence_requise": "S2",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-C5",
+      "critere": "Repérer les dommages possibles consécutifs à l’activité physique lors de la mise en œuvre d’une activité de travail."
+    }
+  ],
+  "situation": "Depuis deux semaines, votre collègue Lina ressent une douleur à l'épaule après les toilettes au lit. Elle continue sans en parler.",
+  "objectif_eleve": "Repérer les dommages possibles de l'activité physique (fatigue musculaire, TMS) et leurs conséquences, pour agir tôt.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S2-02 (« TMS et fatigue musculaire : d'où vient la douleur ? ») : lexique, frise de l'activité 2, cartes de l'activité 3, mini-situation CCF de Lina. m28 et m29 évaluent les facteurs de risque et les mesures ; cette mission évalue les dommages. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "corps",
+      "type": "association",
+      "consigne": "Reliez chaque mot à sa définition.",
+      "paires": [
+        {
+          "id": "muscle",
+          "terme": "Muscle",
+          "definition": "Organe qui se contracte pour produire un mouvement.",
+          "points": {
+            "PSE-C5": 1
+          }
+        },
+        {
+          "id": "articulation",
+          "terme": "Articulation",
+          "definition": "Zone où deux os permettent un mouvement.",
+          "points": {
+            "PSE-C5": 1
+          }
+        },
+        {
+          "id": "tendon",
+          "terme": "Tendon",
+          "definition": "Partie qui relie le muscle à l'os.",
+          "points": {
+            "PSE-C5": 1
+          }
+        },
+        {
+          "id": "tms",
+          "terme": "TMS",
+          "definition": "Trouble des muscles, tendons ou articulations lié aux gestes ou postures.",
+          "points": {
+            "PSE-C5": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "frise",
+      "type": "ordre",
+      "consigne": "Remettez la frise dans l'ordre.",
+      "elements": [
+        {
+          "id": "effort",
+          "texte": "Effort répété ou posture gardée longtemps.",
+          "points": {
+            "PSE-C5": 1
+          }
+        },
+        {
+          "id": "fatigue",
+          "texte": "Muscle fatigué.",
+          "points": {
+            "PSE-C5": 1
+          }
+        },
+        {
+          "id": "douleur",
+          "texte": "Douleur : un signal d'alerte.",
+          "points": {
+            "PSE-C5": 1
+          }
+        },
+        {
+          "id": "geste",
+          "texte": "Geste moins précis.",
+          "points": {
+            "PSE-C5": 1
+          }
+        }
+      ],
+      "retour": "L'effort répété ou maintenu fatigue le muscle. La douleur est un signal d'alerte."
+    },
+    {
+      "id": "cartes",
+      "type": "tri",
+      "consigne": "Classez les cartes.",
+      "categories": [
+        {
+          "id": "dommage",
+          "libelle": "Dommage"
+        },
+        {
+          "id": "consequence",
+          "libelle": "Conséquence"
+        },
+        {
+          "id": "prevention",
+          "libelle": "Prévention"
+        }
+      ],
+      "elements": [
+        {
+          "id": "dos",
+          "texte": "Douleur au dos.",
+          "categorie": "dommage",
+          "points": {
+            "PSE-C5": 1
+          },
+          "retour": "Une atteinte à la santé : un dommage."
+        },
+        {
+          "id": "arret",
+          "texte": "Arrêt de travail.",
+          "categorie": "consequence",
+          "points": {
+            "PSE-C5": 1
+          },
+          "retour": "Une conséquence pour le salarié et le service."
+        },
+        {
+          "id": "soin",
+          "texte": "Soin moins sûr pour le résident.",
+          "categorie": "consequence",
+          "points": {
+            "PSE-C5": 1
+          },
+          "retour": "Une conséquence pour l'accompagnement."
+        },
+        {
+          "id": "poste",
+          "texte": "Adaptation du poste.",
+          "categorie": "prevention",
+          "points": {
+            "PSE-C5": 1
+          },
+          "retour": "Une mesure de prévention."
+        }
+      ]
+    },
+    {
+      "id": "lina",
+      "type": "decision",
+      "consigne": "Lina continue sans en parler.",
+      "question": "Quel dommage la menace, et que lui conseillez-vous ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "Un TMS ou une douleur qui dure : je lui conseille de prévenir sa tutrice, d'adapter le geste, d'utiliser une aide, et de consulter si besoin.",
+          "points": {
+            "PSE-C5": 2
+          },
+          "retour": "Le geste répété entretient la fatigue et la douleur : il faut agir tôt."
+        },
+        {
+          "decision": "agir",
+          "texte": "Rien de grave : la douleur partira toute seule si elle continue.",
+          "retour": "Un TMS peut devenir durable si le geste à risque se répète."
+        },
+        {
+          "decision": "adapter",
+          "texte": "Elle doit forcer davantage pour se muscler l'épaule.",
+          "retour": "Forcer sur une douleur aggrave la fatigue musculaire."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Pourquoi une douleur liée au travail peut-elle devenir durable ?",
+    "Citez une conséquence d'un TMS pour le salarié et une pour le service."
+  ]
+}

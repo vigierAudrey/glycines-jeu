@@ -58,3 +58,7 @@ Chaque séance des séquences 1 à 7 a été rapprochée des missions dans l'ail
 - **Séances sans mission, volontairement** : retours de PFMP (S3-01, S6-01), évaluations (S2-07, S5-09, S6-05), circuit pratique (S4-08), remédiation et bilan de la séquence 7 (S7-01 à S7-04, S7-06). Elles reprennent des notions déjà travaillées ailleurs.
 - **Savoirs associés** : tous ont maintenant au moins une mission dans l'aile, dont « Pathologies de l'appareil locomoteur », « Pathologies du système nerveux et douleur » et « Revêtements et matériaux », qui n'étaient travaillés qu'en entraînement.
 
+## PSE : objectifs évalués (14/12/2026)
+
+Avant : 28 objectifs ciblés sur 42 cités par au moins une mission ou un entraînement. Ajout de `m140` à `m150` (un objectif chacune, d'après les séances) : 39 sur 42. Restent sans mission, car absents des séances d'Audrey : « Identifier les enjeux de la santé et sécurité au travail pour les salariés », « Différencier accident du travail et maladie professionnelle », « Identifier les dispositions réglementaires spécifiques aux jeunes travailleurs » (C2).
+

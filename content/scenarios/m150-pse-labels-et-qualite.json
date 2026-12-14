@@ -1,0 +1,141 @@
+{
+  "id": "m150-pse-labels-et-qualite",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Labels : qualité, origine, éthique",
+  "duree_min": 10,
+  "sequence_requise": "S6",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-D3",
+      "critere": "Repérer les informations ou signes relatifs à la qualité des produits de consommation alimentaire et à l’éthique de l’entreprise."
+    }
+  ],
+  "situation": "Premières courses pour son studio : votre collègue hésite entre deux yaourts. L'un porte un logo AB, l'autre le slogan « 100 % gourmand ».",
+  "objectif_eleve": "Repérer les signes officiels de qualité et d'origine, et ceux du commerce équitable, sans confondre un label et un slogan.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S6-06 (« Bien lire une étiquette : dates, allergènes et labels ») : document B (signes de qualité et d'éthique), activité 3, lexique. m46 évalue la lecture d'étiquette (dates, allergènes) ; cette mission évalue les signes de qualité et d'éthique. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "labels",
+      "type": "association",
+      "consigne": "Reliez chaque signe à sa signification.",
+      "paires": [
+        {
+          "id": "ab",
+          "terme": "AB (agriculture biologique)",
+          "definition": "Mode de production sans pesticides ni engrais de synthèse.",
+          "points": {
+            "PSE-D3": 1
+          }
+        },
+        {
+          "id": "rouge",
+          "terme": "Label Rouge",
+          "definition": "Qualité supérieure.",
+          "points": {
+            "PSE-D3": 1
+          }
+        },
+        {
+          "id": "aop",
+          "terme": "AOP",
+          "definition": "Produit élaboré dans un terroir précis selon un savoir-faire reconnu.",
+          "points": {
+            "PSE-D3": 1
+          }
+        },
+        {
+          "id": "equitable",
+          "terme": "Commerce équitable",
+          "definition": "Rémunération plus juste des producteurs, garantie par des labels contrôlés.",
+          "points": {
+            "PSE-D3": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "officiel",
+      "type": "tri",
+      "consigne": "Signe officiel contrôlé, ou pas ?",
+      "categories": [
+        {
+          "id": "officiel",
+          "libelle": "Signe officiel contrôlé"
+        },
+        {
+          "id": "slogan",
+          "libelle": "Simple slogan"
+        }
+      ],
+      "elements": [
+        {
+          "id": "ab",
+          "texte": "AB",
+          "categorie": "officiel",
+          "points": {
+            "PSE-D3": 1
+          },
+          "retour": "Signe officiel contrôlé."
+        },
+        {
+          "id": "rouge",
+          "texte": "Label Rouge",
+          "categorie": "officiel",
+          "points": {
+            "PSE-D3": 1
+          },
+          "retour": "Signe officiel contrôlé."
+        },
+        {
+          "id": "aop",
+          "texte": "AOP",
+          "categorie": "officiel",
+          "points": {
+            "PSE-D3": 1
+          },
+          "retour": "Signe officiel contrôlé."
+        },
+        {
+          "id": "gourmand",
+          "texte": "« 100 % gourmand »",
+          "categorie": "slogan",
+          "points": {
+            "PSE-D3": 1
+          },
+          "retour": "Un slogan n'est pas un label."
+        }
+      ]
+    },
+    {
+      "id": "nutri",
+      "type": "qcm",
+      "consigne": "Sur l'étiquette d'un gâteau : Nutri-Score D.",
+      "question": "Que signifie ce Nutri-Score ?",
+      "options": [
+        {
+          "texte": "Une qualité nutritionnelle faible, comparée aux produits du même rayon.",
+          "juste": true
+        },
+        {
+          "texte": "Le produit est bio."
+        },
+        {
+          "texte": "Le produit est périmé."
+        }
+      ],
+      "points": {
+        "PSE-D3": 1
+      },
+      "retour": "Le Nutri-Score, de A à E, compare la qualité nutritionnelle de produits d'un même rayon."
+    }
+  ],
+  "debriefing": [
+    "Quelle différence entre un label officiel et un slogan ?",
+    "Quel signe garantit une rémunération plus juste des producteurs ?"
+  ]
+}

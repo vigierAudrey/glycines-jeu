@@ -1,0 +1,137 @@
+{
+  "id": "m141-pse-horloge-et-cycles",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "L'horloge interne et les cycles du sommeil",
+  "duree_min": 10,
+  "sequence_requise": "S5",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-A2",
+      "critere": "Identifier les caractéristiques de la fonction physiologique « sommeil »."
+    }
+  ],
+  "situation": "Vous alternez des postes du matin (prise de poste à 6 h) et des postes du soir. Ce matin, vous bâillez pendant les transmissions. Une collègue vous dit : « Tu as raté ton sommeil profond, ça se voit ! »",
+  "objectif_eleve": "Identifier le rythme circadien, le rôle de la lumière et de la mélatonine, la durée et le nombre des cycles du sommeil.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S5-01 (« Une nuit de sommeil : cycles, phases et rôles ») : documents A et B, lexique, « Je me teste », mini-situation CCF. m36 évalue les rôles du sommeil ; cette mission évalue ses caractéristiques. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "mots",
+      "type": "association",
+      "consigne": "Reliez chaque mot à sa définition.",
+      "paires": [
+        {
+          "id": "circadien",
+          "terme": "Rythme circadien",
+          "definition": "Rythme biologique d'environ 24 heures, réglé par l'horloge interne et la lumière.",
+          "points": {
+            "PSE-A2": 1
+          }
+        },
+        {
+          "id": "cycle",
+          "terme": "Cycle du sommeil",
+          "definition": "Suite des phases du sommeil, d'environ 90 minutes ; une nuit en compte plusieurs.",
+          "points": {
+            "PSE-A2": 1
+          }
+        },
+        {
+          "id": "melatonine",
+          "terme": "Mélatonine",
+          "definition": "Hormone fabriquée dans l'obscurité, qui favorise l'endormissement.",
+          "points": {
+            "PSE-A2": 1
+          }
+        },
+        {
+          "id": "rythme",
+          "terme": "Rythme biologique",
+          "definition": "Phénomène du corps qui se répète à intervalles réguliers.",
+          "points": {
+            "PSE-A2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nuit",
+      "type": "qcm",
+      "consigne": "Une nuit de 23 h à 7 h.",
+      "question": "Combien de cycles, et de quelle durée ?",
+      "options": [
+        {
+          "texte": "5 cycles d'environ 90 minutes.",
+          "juste": true
+        },
+        {
+          "texte": "2 cycles de 4 heures."
+        },
+        {
+          "texte": "8 cycles d'une heure."
+        }
+      ],
+      "points": {
+        "PSE-A2": 1
+      },
+      "retour": "Une nuit compte 3 à 6 cycles d'environ 90 minutes."
+    },
+    {
+      "id": "lumiere",
+      "type": "qcm",
+      "consigne": "Vous regardez votre téléphone au lit jusqu'à minuit.",
+      "question": "Pourquoi vous endormez-vous plus tard ?",
+      "options": [
+        {
+          "texte": "La lumière de l'écran freine la mélatonine, l'hormone de l'endormissement.",
+          "juste": true
+        },
+        {
+          "texte": "Le téléphone fait monter la température de la chambre."
+        },
+        {
+          "texte": "Cela n'a aucun effet sur le sommeil."
+        }
+      ],
+      "points": {
+        "PSE-A2": 1
+      },
+      "retour": "Dans l'obscurité, le cerveau fabrique la mélatonine ; la lumière, et celle des écrans le soir, la freine."
+    },
+    {
+      "id": "deux-nuits",
+      "type": "decision",
+      "consigne": "Un jeune collègue : « Je dors de 2 h à 8 h. Six heures, c'est pareil que de minuit à 6 h. »",
+      "question": "Que lui répondez-vous ?",
+      "choix": [
+        {
+          "decision": "adapter",
+          "texte": "« Non : le sommeil profond, le plus récupérateur, est surtout en début de nuit et suit le rythme circadien. En te couchant à 2 h, tu en perds une partie. »",
+          "points": {
+            "PSE-A2": 2
+          },
+          "retour": "Même durée, mais pas la même récupération."
+        },
+        {
+          "decision": "agir",
+          "texte": "« Oui, seule la durée compte. »",
+          "retour": "L'heure du coucher compte aussi : les cycles suivent le rythme circadien."
+        },
+        {
+          "decision": "alerter",
+          "texte": "« Il faut dormir 12 heures pour récupérer. »",
+          "retour": "Au moins 7 heures sont habituellement recommandées pour un adulte."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Qu'est-ce que le rythme circadien ?",
+    "Pourquoi éviter les écrans avant de dormir ?",
+    "Pourquoi deux nuits de six heures ne se valent-elles pas ?"
+  ]
+}

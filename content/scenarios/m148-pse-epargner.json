@@ -1,0 +1,148 @@
+{
+  "id": "m148-pse-epargner",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Épargner : pour quoi, et où ?",
+  "duree_min": 10,
+  "sequence_requise": "S6",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-D2",
+      "critere": "Expliquer le principe de l’épargne et les critères de choix."
+    }
+  ],
+  "situation": "Pour venir aux Glycines en horaires décalés, votre collègue veut un scooter à 2 400 €. Il peut mettre 300 € de côté chaque mois.",
+  "objectif_eleve": "Expliquer ce qu'est l'épargne (de précaution, de projet) et les critères pour choisir où épargner.",
+  "note_pour_audrey": "Brouillon d'après votre séance PSE S6-02 (« Épargner ou emprunter ? Le vrai coût du crédit ») : document A, activité 1, lexique. m42 évalue le crédit ; cette mission évalue l'épargne. Critère : objectif ciblé du module, mot pour mot. Phase E (objectifs du programme encore jamais évalués).",
+  "etapes": [
+    {
+      "id": "deux",
+      "type": "tri",
+      "consigne": "Épargne de précaution ou épargne de projet ?",
+      "categories": [
+        {
+          "id": "precaution",
+          "libelle": "Épargne de précaution",
+          "aide": "les imprévus"
+        },
+        {
+          "id": "projet",
+          "libelle": "Épargne de projet",
+          "aide": "un achat prévu"
+        }
+      ],
+      "elements": [
+        {
+          "id": "panne",
+          "texte": "Une panne de voiture.",
+          "categorie": "precaution",
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "Un imprévu."
+        },
+        {
+          "id": "caution",
+          "texte": "Une caution à payer d'urgence.",
+          "categorie": "precaution",
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "Un imprévu."
+        },
+        {
+          "id": "permis",
+          "texte": "Le permis de conduire.",
+          "categorie": "projet",
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "Un achat prévu."
+        },
+        {
+          "id": "scooter",
+          "texte": "Le scooter.",
+          "categorie": "projet",
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "Un achat prévu."
+        }
+      ]
+    },
+    {
+      "id": "mois",
+      "type": "qcm",
+      "consigne": "Scooter : 2 400 €. Il épargne 300 € par mois.",
+      "question": "En combien de mois peut-il le payer ?",
+      "options": [
+        {
+          "texte": "8 mois.",
+          "juste": true
+        },
+        {
+          "texte": "24 mois."
+        },
+        {
+          "texte": "3 mois."
+        }
+      ],
+      "points": {
+        "PSE-D2": 1
+      },
+      "retour": "2 400 ÷ 300 = 8 mois, sans payer d'intérêts."
+    },
+    {
+      "id": "livret",
+      "type": "selection",
+      "consigne": "Il hésite où mettre son argent. Votre séance parle du livret A.",
+      "question": "Quels critères de choix sont vrais pour un livret d'épargne réglementé comme le livret A ?",
+      "elements": [
+        {
+          "id": "risque",
+          "texte": "Il est sans risque.",
+          "attendu": true,
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "Un critère de sécurité."
+        },
+        {
+          "id": "dispo",
+          "texte": "L'argent est disponible à tout moment.",
+          "attendu": true,
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "Un critère de disponibilité."
+        },
+        {
+          "id": "interets",
+          "texte": "Il rapporte des intérêts.",
+          "attendu": true,
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "L'épargne rapporte des intérêts."
+        },
+        {
+          "id": "bloque",
+          "texte": "L'argent est bloqué pendant 10 ans.",
+          "attendu": false,
+          "points": {
+            "PSE-D2": 1
+          },
+          "retour": "Faux : il est disponible à tout moment."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "À quoi sert l'épargne de précaution ? Et l'épargne de projet ?",
+    "Quels critères regarder pour choisir où épargner ?"
+  ]
+}
