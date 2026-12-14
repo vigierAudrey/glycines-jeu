@@ -1,0 +1,32 @@
+# glycines.caddy : bloc de site du jeu des Glycines.
+#
+# Chargé par le Caddy déjà en place sur le serveur (ligne `import /etc/caddy/conf.d/*.caddy`).
+# Une COPIE de ce fichier est posée dans ~/arcadia-app/deploy/caddy/ (seul dossier monté dans Caddy ;
+# le fichier y est ignoré par Git, ce dossier n'a pas d'autre lien avec le jeu). Après modification :
+#   cp ~/glycines-app/serveur/deploiement/glycines.caddy ~/arcadia-app/deploy/caddy/glycines.caddy
+#   docker exec blobconnect-vps-caddy-1 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+#   docker kill -s USR1 blobconnect-vps-caddy-1      # rechargement (l'API d'administration est fermée)
+# Règles du serveur : `{$VAR}` uniquement, `header_up X-Forwarded-For {remote_host}`.
+# TLS : certificat Let's Encrypt obtenu et renouvelé seul (DNS en « DNS only »).
+
+glycines.blobsurf.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+
+	# Pages HTML et service worker : toujours revalidés, pour que chaque publication arrive tout de suite.
+	# (Les fichiers de assets/ changent de nom à chaque version : ils peuvent rester en cache.)
+	@pages not path /api/* /_/* /assets/*
+	header @pages Cache-Control "no-cache"
+
+	reverse_proxy glycines-pocketbase:8090 {
+		header_up X-Forwarded-For {remote_host}
+	}
+}

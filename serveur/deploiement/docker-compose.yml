@@ -1,0 +1,41 @@
+# Le jeu des Glycines sur le serveur Hetzner (glycines.blobsurf.com).
+# Un seul conteneur : PocketBase sert le jeu construit (www/) et gère les comptes élèves.
+# Il n'ouvre aucun port : seul le Caddy déjà en place lui parle, via le réseau Docker
+# « blobconnect-vps_vps » (comme les applis d'Owen).
+#
+#   cd ~/glycines-app/serveur/deploiement && docker compose up -d --build
+
+name: glycines
+
+services:
+  pocketbase:
+    build:
+      context: .
+      args:
+        PB_VERSION: "0.40.6"
+    image: glycines-pocketbase:0.40.6
+    container_name: glycines-pocketbase
+    restart: unless-stopped
+    volumes:
+      - ../../pb_data:/pb/pb_data
+      - ../../www:/pb/pb_public:ro
+      - ../pb_migrations:/pb/pb_migrations:ro
+      - ../pb_hooks:/pb/pb_hooks:ro
+    networks:
+      - blob
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+networks:
+  blob:
+    external: true
+    name: blobconnect-vps_vps
