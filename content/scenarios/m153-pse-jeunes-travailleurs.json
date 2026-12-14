@@ -1,0 +1,128 @@
+{
+  "id": "m153-pse-jeunes-travailleurs",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Moins de 18 ans : des règles qui protègent",
+  "duree_min": 10,
+  "sequence_requise": "S1",
+  "lieu": "poste-de-soins",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-C2",
+      "critere": "Identifier les dispositions réglementaires spécifiques aux « jeunes travailleurs » et/ou aux « nouveaux embauchés »."
+    }
+  ],
+  "situation": "Léa, 17 ans, commence un apprentissage aux Glycines. Une collègue lui propose de remplacer quelqu'un de nuit et de faire une longue journée sans pause « pour se faire bien voir ».",
+  "objectif_eleve": "Identifier les règles du Code du travail qui protègent les jeunes de moins de 18 ans : durée du travail, pauses, repos, travail de nuit, travaux interdits, suivi médical.",
+  "note_pour_audrey": "Mission hors de vos séances, d'après le Code du travail pour les moins de 18 ans : 8 heures par jour et 35 heures par semaine au plus (art. L. 3162-1, dérogations possibles), pause d'au moins 30 minutes après 4 h 30 de travail (art. L. 3162-3), repos quotidien de 12 heures consécutives entre 16 et 18 ans (art. L. 3164-1), deux jours de repos consécutifs par semaine (art. L. 3164-2), travail de nuit interdit en principe (art. L. 3163-1 et L. 3163-2), certains travaux dangereux interdits sauf dérogation encadrée pour la formation (art. L. 4153-8 et L. 4153-9), visite d'information et de prévention avant l'affectation au poste (art. R. 4624-18). Le critère dit « jeunes travailleurs et/ou nouveaux embauchés » : la mission traite les jeunes travailleurs. Critère : objectif ciblé du module C2, mot pour mot. Complément, hors cours, écrit à la demande d'Audrey (14/12/2026) : à relire avant de passer le statut à valide.",
+  "etapes": [
+    {
+      "id": "regles",
+      "type": "selection",
+      "consigne": "Léa a 17 ans.",
+      "question": "Quelles règles la protègent ?",
+      "elements": [
+        {
+          "id": "duree",
+          "texte": "En principe, au plus 8 heures par jour et 35 heures par semaine.",
+          "attendu": true,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Article L. 3162-1 (des dérogations existent, encadrées)."
+        },
+        {
+          "id": "pause",
+          "texte": "Une pause d'au moins 30 minutes après 4 h 30 de travail.",
+          "attendu": true,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Article L. 3162-3."
+        },
+        {
+          "id": "repos",
+          "texte": "Au moins 12 heures de repos consécutives entre deux journées.",
+          "attendu": true,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Article L. 3164-1, entre 16 et 18 ans."
+        },
+        {
+          "id": "visite",
+          "texte": "Une visite d'information et de prévention avant de prendre son poste.",
+          "attendu": true,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Pour un mineur, avant l'affectation (art. R. 4624-18)."
+        },
+        {
+          "id": "douze",
+          "texte": "Elle peut travailler 12 heures d'affilée si elle est d'accord.",
+          "attendu": false,
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Non : la durée maximale et la pause s'imposent, même si elle est d'accord."
+        }
+      ]
+    },
+    {
+      "id": "nuit",
+      "type": "decision",
+      "consigne": "La collègue : « Remplace-moi cette nuit, de 21 h à 7 h, ça te fera bien voir. »",
+      "question": "Que répond Léa ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "« Je n'ai pas le droit : à 17 ans, le travail de nuit est interdit en principe. J'en parle à mon tuteur. »",
+          "points": {
+            "PSE-C2": 2
+          },
+          "retour": "Le travail de nuit des moins de 18 ans est interdit, sauf dérogations rares et encadrées."
+        },
+        {
+          "decision": "agir",
+          "texte": "« D'accord, si personne ne le sait. »",
+          "retour": "La règle la protège, elle et les résidents : elle ne se contourne pas."
+        },
+        {
+          "decision": "adapter",
+          "texte": "« D'accord, mais seulement jusqu'à 2 h. »",
+          "retour": "Le travail de nuit reste interdit en principe, même raccourci."
+        }
+      ]
+    },
+    {
+      "id": "travaux",
+      "type": "qcm",
+      "consigne": "On demande à Léa d'utiliser seule une machine dangereuse à la lingerie.",
+      "question": "Que dit le Code du travail ?",
+      "options": [
+        {
+          "texte": "Certains travaux dangereux sont interdits aux moins de 18 ans, sauf dérogation encadrée pour sa formation.",
+          "juste": true
+        },
+        {
+          "texte": "Tout est permis à partir de 16 ans."
+        },
+        {
+          "texte": "Elle peut, si elle signe une décharge."
+        }
+      ],
+      "points": {
+        "PSE-C2": 1
+      },
+      "retour": "Ces règles protègent la santé des jeunes : l'employeur ne peut pas les écarter."
+    }
+  ],
+  "debriefing": [
+    "Citez deux règles qui protègent un salarié de moins de 18 ans.",
+    "Pourquoi Léa ne doit-elle pas accepter le remplacement de nuit ?"
+  ]
+}

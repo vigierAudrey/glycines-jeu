@@ -165,7 +165,10 @@ Bilan : les 14 compétences ont toutes au moins une mission, mais seulement 31 c
   Fait : validées par Audrey le 14/12/2026.
 
 - [x] **E.8** PSE : objectifs du programme jamais évalués (14/12/2026). 14 objectifs sur 42 n'étaient cités par aucune mission ; 11 sont traités dans les séances d'Audrey, d'où `m140` à `m150` (une mission par objectif, d'après S2-02, S3-01, S4-01, S4-03, S5-01, S5-02, S6-02, S6-03, S6-05, S6-06). En brouillon. Non traités dans les cours, donc non travaillés : enjeux de la santé et sécurité au travail, différence accident du travail et maladie professionnelle et jeunes travailleurs (C2). Objectifs évalués : 39 sur 42.
-- [ ] **E.9** 🧑‍🏫 Relire `m140` à `m150` et passer leur statut à `valide`.
+- [x] **E.9** 🧑‍🏫 Relire `m140` à `m150` et passer leur statut à `valide`.
+  Fait : validées par Audrey le 14/12/2026.
+- [x] **E.10** PSE : les trois derniers objectifs du module C2, à la demande d'Audrey même s'ils ne sont pas dans ses séances : `m151` (enjeux de la santé et sécurité au travail), `m152` (accident du travail, accident de trajet, maladie professionnelle), `m153` (jeunes travailleurs de moins de 18 ans), d'après le Code du travail et le Code de la sécurité sociale (articles cités dans `note_pour_audrey`). Les 42 objectifs du programme PSE sont maintenant évalués.
+- [ ] **E.11** 🧑‍🏫 Relire `m151` à `m153` (règles de droit hors cours) et passer leur statut à `valide`.
 
 ## Phase 5 · Extensions
 

@@ -1,0 +1,144 @@
+{
+  "id": "m151-pse-enjeux-sante-securite",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Santé et sécurité au travail : qu'est-ce que j'y gagne ?",
+  "duree_min": 10,
+  "sequence_requise": "S4",
+  "lieu": "poste-de-soins",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-C2",
+      "critere": "Identifier les enjeux de la santé et sécurité au travail pour les salariés."
+    }
+  ],
+  "situation": "Pendant la pause, un collègue des Glycines dit : « La prévention, c'est surtout pour l'employeur. Nous, on n'y gagne rien. »",
+  "objectif_eleve": "Identifier ce que la santé et la sécurité au travail protègent pour le salarié : sa santé, ses revenus, son emploi et sa vie hors du travail.",
+  "note_pour_audrey": "Mission hors de vos séances. Enjeux pour le salarié : humains (santé physique et mentale, douleur, handicap), financiers (baisse de revenus pendant un arrêt), professionnels (arrêt, inaptitude, reconversion), sociaux et familiaux. Rappel repris de votre S3-01 : le secteur compte plus de 16 % des accidents du travail pour 1 salarié sur 10. Critère : objectif ciblé du module C2, mot pour mot. Complément, hors cours, écrit à la demande d'Audrey (14/12/2026) : à relire avant de passer le statut à valide.",
+  "etapes": [
+    {
+      "id": "enjeux",
+      "type": "tri",
+      "consigne": "Un accident ou une maladie lié au travail : quelles conséquences pour le salarié ? Rangez chaque carte.",
+      "categories": [
+        {
+          "id": "humain",
+          "libelle": "Enjeu humain",
+          "aide": "santé, douleur"
+        },
+        {
+          "id": "financier",
+          "libelle": "Enjeu financier",
+          "aide": "revenus"
+        },
+        {
+          "id": "professionnel",
+          "libelle": "Enjeu professionnel",
+          "aide": "emploi, carrière"
+        }
+      ],
+      "elements": [
+        {
+          "id": "douleur",
+          "texte": "Douleurs qui durent, handicap possible.",
+          "categorie": "humain",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "La santé physique est le premier enjeu."
+        },
+        {
+          "id": "stress",
+          "texte": "Fatigue, stress, moral en baisse.",
+          "categorie": "humain",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "La santé mentale fait aussi partie de la santé au travail."
+        },
+        {
+          "id": "revenus",
+          "texte": "Revenus en baisse pendant un arrêt.",
+          "categorie": "financier",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Un arrêt peut réduire ce que l'on gagne."
+        },
+        {
+          "id": "inaptitude",
+          "texte": "Ne plus pouvoir exercer son métier, devoir changer de poste.",
+          "categorie": "professionnel",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Un dommage durable peut entraîner une inaptitude."
+        },
+        {
+          "id": "carriere",
+          "texte": "Projets professionnels retardés.",
+          "categorie": "professionnel",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "La santé conditionne la carrière."
+        }
+      ]
+    },
+    {
+      "id": "chiffres",
+      "type": "qcm",
+      "consigne": "Dans votre secteur, environ 1 salarié sur 10 travaille dans l'aide et les soins à la personne, mais ce secteur compte plus de 16 % des accidents du travail.",
+      "question": "Qu'en concluez-vous ?",
+      "options": [
+        {
+          "texte": "Les salariés du secteur sont très exposés : la prévention les concerne directement.",
+          "juste": true
+        },
+        {
+          "texte": "Les accidents concernent surtout les autres secteurs."
+        },
+        {
+          "texte": "Ces chiffres ne concernent que l'employeur."
+        }
+      ],
+      "points": {
+        "PSE-C2": 1
+      },
+      "retour": "Plus un secteur est exposé, plus l'enjeu de la prévention est important pour ses salariés."
+    },
+    {
+      "id": "collegue",
+      "type": "decision",
+      "consigne": "Votre collègue : « La prévention, c'est pour l'employeur, nous on n'y gagne rien. »",
+      "question": "Que répondez-vous ?",
+      "choix": [
+        {
+          "decision": "adapter",
+          "texte": "« Elle protège d'abord notre santé, nos revenus et notre emploi, et aussi notre vie en dehors du travail. »",
+          "points": {
+            "PSE-C2": 2
+          },
+          "retour": "Vous citez les enjeux pour le salarié."
+        },
+        {
+          "decision": "agir",
+          "texte": "« C'est vrai, seul l'employeur paie quand il y a un accident. »",
+          "retour": "C'est le salarié qui subit d'abord le dommage : douleur, arrêt, revenus."
+        },
+        {
+          "decision": "alerter",
+          "texte": "« Un accident, ça n'arrive qu'aux autres. »",
+          "retour": "Votre secteur est l'un des plus touchés."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Citez un enjeu humain, un enjeu financier et un enjeu professionnel pour le salarié.",
+    "Pourquoi la prévention vous concerne-t-elle directement ?"
+  ]
+}

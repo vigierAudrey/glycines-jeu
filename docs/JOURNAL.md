@@ -580,3 +580,9 @@ Trois lignes par session : ce qui a été fait, ce qui reste à surveiller, la p
 - **Fait** : comparaison programme PSE / séances / missions. Toutes les séances S1 à S6 avaient une mission (S3-01 seulement un entraînement), mais 14 objectifs sur 42 n'étaient jamais évalués (39 sur 42 maintenant). 11 missions (`m140` à `m150`, brouillons) d'après les séances ; `pnpm verifier` OK (430 tests), vu à 390 px.
 - **À surveiller** : trois objectifs du module C2 ne sont pas dans les séances (enjeux SST, accident du travail ou maladie professionnelle, jeunes travailleurs) : à ajouter si une séance les traite un jour.
 - **Prochaine tâche** : E.9 (relecture par Audrey).
+
+## 14/12/2026 · PSE complète (E.9, E.10)
+
+- **Fait** : `m140` à `m150` validées par Audrey. Trois missions hors cours pour les derniers objectifs du module C2 (`m151` à `m153`, brouillons), d'après le Code du travail et le Code de la sécurité sociale : 42 objectifs sur 42 évalués. `pnpm verifier` OK (436 tests).
+- **À surveiller** : règles de droit à revérifier si la loi change (durées du travail des mineurs, tableaux de maladies professionnelles).
+- **Prochaine tâche** : E.11 (relecture par Audrey).

@@ -1,0 +1,160 @@
+{
+  "id": "m152-pse-accident-ou-maladie",
+  "statut": "brouillon",
+  "discipline": "PSE",
+  "titre": "Accident du travail ou maladie professionnelle ?",
+  "duree_min": 10,
+  "sequence_requise": "S4",
+  "lieu": "poste-de-soins",
+  "personnages": [
+    "joueur"
+  ],
+  "competences": [
+    {
+      "code": "PSE-C2",
+      "critere": "Différencier accident du travail et maladie professionnelle."
+    }
+  ],
+  "situation": "Aux Glycines, trois collègues ont un problème de santé lié au travail. Le cadre de santé vous demande de l'aider à préparer une affiche pour l'équipe.",
+  "objectif_eleve": "Distinguer un accident du travail (soudain, daté), un accident de trajet et une maladie professionnelle (exposition qui dure, reconnue par un tableau).",
+  "note_pour_audrey": "Mission hors de vos séances, d'après le Code de la sécurité sociale : accident du travail (art. L. 411-1 : survenu par le fait ou à l'occasion du travail, événement soudain à une date précise), accident de trajet (art. L. 411-2, repris de votre lexique S4 : parcours normal entre le domicile et le lieu de travail), maladie professionnelle (art. L. 461-1 : conséquence d'une exposition plus ou moins longue à un risque, désignée dans un tableau de maladies professionnelles ; les TMS de l'épaule figurent au tableau 57, les lombalgies liées aux manutentions au tableau 98). La victime déclare la maladie professionnelle à sa caisse d'assurance maladie (CPAM) avec un certificat médical. Critère : objectif ciblé du module C2, mot pour mot. Complément, hors cours, écrit à la demande d'Audrey (14/12/2026) : à relire avant de passer le statut à valide.",
+  "etapes": [
+    {
+      "id": "mots",
+      "type": "association",
+      "consigne": "Reliez chaque terme à sa définition.",
+      "paires": [
+        {
+          "id": "at",
+          "terme": "Accident du travail",
+          "definition": "Événement soudain, à une date précise, survenu par le fait ou à l'occasion du travail.",
+          "points": {
+            "PSE-C2": 1
+          }
+        },
+        {
+          "id": "trajet",
+          "terme": "Accident de trajet",
+          "definition": "Accident sur le parcours normal entre le domicile et le lieu de travail.",
+          "points": {
+            "PSE-C2": 1
+          }
+        },
+        {
+          "id": "mp",
+          "terme": "Maladie professionnelle",
+          "definition": "Maladie due à une exposition plus ou moins longue à un risque au travail, inscrite dans un tableau de maladies professionnelles.",
+          "points": {
+            "PSE-C2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "trois",
+      "type": "tri",
+      "consigne": "Les trois collègues des Glycines : de quoi s'agit-il ?",
+      "categories": [
+        {
+          "id": "at",
+          "libelle": "Accident du travail"
+        },
+        {
+          "id": "trajet",
+          "libelle": "Accident de trajet"
+        },
+        {
+          "id": "mp",
+          "libelle": "Maladie professionnelle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "cheville",
+          "texte": "Karima se tord la cheville dans le couloir en poussant le chariot.",
+          "categorie": "at",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Soudain, daté, pendant le travail."
+        },
+        {
+          "id": "scooter",
+          "texte": "Un collègue chute en scooter en venant prendre son poste.",
+          "categorie": "trajet",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Sur le trajet entre le domicile et le travail."
+        },
+        {
+          "id": "epaule",
+          "texte": "Lina a, depuis des mois, une douleur d'épaule liée aux gestes répétés des toilettes au lit, reconnue par le médecin.",
+          "categorie": "mp",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Exposition qui dure : c'est la définition d'une maladie professionnelle (TMS)."
+        },
+        {
+          "id": "coupure",
+          "texte": "Un agent se coupe la main en ouvrant un carton à la réserve.",
+          "categorie": "at",
+          "points": {
+            "PSE-C2": 1
+          },
+          "retour": "Soudain, daté, pendant le travail."
+        }
+      ]
+    },
+    {
+      "id": "critere",
+      "type": "qcm",
+      "consigne": "Pour l'affiche, il faut une phrase simple.",
+      "question": "Quelle est la principale différence ?",
+      "options": [
+        {
+          "texte": "L'accident est soudain et daté ; la maladie professionnelle vient d'une exposition qui dure.",
+          "juste": true
+        },
+        {
+          "texte": "L'accident est grave, la maladie ne l'est jamais."
+        },
+        {
+          "texte": "Il n'y a aucune différence."
+        }
+      ],
+      "points": {
+        "PSE-C2": 1
+      },
+      "retour": "Soudaineté et date précise pour l'accident ; exposition plus ou moins longue pour la maladie professionnelle."
+    },
+    {
+      "id": "declarer",
+      "type": "qcm",
+      "consigne": "Lina veut faire reconnaître sa maladie professionnelle.",
+      "question": "Qui fait la déclaration ?",
+      "options": [
+        {
+          "texte": "Lina elle-même, auprès de sa caisse d'assurance maladie, avec un certificat médical.",
+          "juste": true
+        },
+        {
+          "texte": "L'employeur, sous 48 heures, comme pour un accident."
+        },
+        {
+          "texte": "Personne : une douleur d'épaule n'est jamais reconnue."
+        }
+      ],
+      "points": {
+        "PSE-C2": 1
+      },
+      "retour": "Pour un accident du travail, l'employeur déclare. Pour une maladie professionnelle, c'est la victime qui déclare à sa caisse d'assurance maladie."
+    }
+  ],
+  "debriefing": [
+    "Comment reconnaître un accident du travail ?",
+    "Pourquoi la douleur d'épaule de Lina est-elle une maladie professionnelle ?",
+    "Qui déclare un accident du travail ? Et une maladie professionnelle ?"
+  ]
+}

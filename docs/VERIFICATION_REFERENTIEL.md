@@ -62,3 +62,4 @@ Chaque séance des séquences 1 à 7 a été rapprochée des missions dans l'ail
 
 Avant : 28 objectifs ciblés sur 42 cités par au moins une mission ou un entraînement. Ajout de `m140` à `m150` (un objectif chacune, d'après les séances) : 39 sur 42. Restent sans mission, car absents des séances d'Audrey : « Identifier les enjeux de la santé et sécurité au travail pour les salariés », « Différencier accident du travail et maladie professionnelle », « Identifier les dispositions réglementaires spécifiques aux jeunes travailleurs » (C2).
 
+Mise à jour : `m151` à `m153` (hors cours, à la demande d'Audrey) couvrent les trois derniers objectifs du module C2 : **42 objectifs sur 42**.
