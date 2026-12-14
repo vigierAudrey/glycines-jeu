@@ -26,7 +26,10 @@
         "Peut vouloir se coiffer et utiliser sa crème pour les mains habituelle avant un rendez-vous, et refuser un produit comme un parfum qu'elle n'aime pas.",
         "Peut présenter une petite rougeur inhabituelle près d'un ongle, à transmettre sans intervenir soi-même.",
         "A les doigts douloureux, ce qui limite le boutonnage ; bras droit plus douloureux, préhension limitée, équilibre fragile debout ; garde le choix de ses vêtements (séquence 4, séance 5).",
-        "A des bas de contention prescrits, avec une aide selon le protocole de l'établissement ; peut présenter une rougeur nouvelle sur la jambe, à transmettre sans poursuivre l'aide aux bas (séquence 4, séance 5)."
+        "A des bas de contention prescrits, avec une aide selon le protocole de l'établissement ; peut présenter une rougeur nouvelle sur la jambe, à transmettre sans poursuivre l'aide aux bas (séquence 4, séance 5).",
+        "Marche avec un déambulateur réglé par un professionnel ; certains matins, doigts raides et douleur au genou annoncée (séquence 4, séance 1).",
+        "Peut rester dans sa chambre, manger moins et dire que plus rien ne l'intéresse : éléments à transmettre, ses paroles sur l'envie de mourir immédiatement et mot pour mot (séquence 5, séance 2).",
+        "Peut présenter une rougeur au talon, à transmettre dans la matinée (séquence 5, séance 4)."
       ]
     },
     {
@@ -47,7 +50,9 @@
         "A besoin d'une aide partielle pour choisir ses vêtements.",
         "Accepte l'entretien journalier de sa chambre, à condition de garder ses objets personnels accessibles, comme son carnet de recettes.",
         "Ancien boulanger : souhaite se coucher tôt, se lever vers 5 h, écouter doucement la radio avant de dormir, et téléphoner à sa sœur le dimanche ; se déplace la nuit avec sa canne et ses lunettes (séquence 3, séance 5).",
-        "Malvoyant au repas : mange lentement et peut renverser son verre ; son plan d'aide prévoit une installation assise, ses lunettes, une présentation verbale du plateau et un gobelet adapté (séquence 4, séance 6)."
+        "Malvoyant au repas : mange lentement et peut renverser son verre ; son plan d'aide prévoit une installation assise, ses lunettes, une présentation verbale du plateau et un gobelet adapté (séquence 4, séance 6).",
+        "Oublie parfois où il a posé sa canne, comme depuis des mois (séquence 5, séance 2).",
+        "Peut laisser son petit déjeuner en disant que le pain n'a pas de goût ; mange habituellement tout son repas (séquence 5, séance 4)."
       ]
     },
     {
@@ -70,7 +75,9 @@
         "Peut se sentir désorientée et chercher sa chambre.",
         "Fait l'objet d'une mesure de tutelle, qui ne porte pas sur ses choix du quotidien.",
         "Va habituellement aux toilettes au réveil et avant le déjeuner, et peut aussi en exprimer le besoin en dehors de ces horaires.",
-        "Peut refuser une aide pour ses vêtements aux toilettes, ou annoncer une douleur, à transmettre sans diagnostic ; souhaite la porte fermée (séquence 4, séance 7)."
+        "Peut refuser une aide pour ses vêtements aux toilettes, ou annoncer une douleur, à transmettre sans diagnostic ; souhaite la porte fermée (séquence 4, séance 7).",
+        "Peut ne plus reconnaître sa chambre malgré la photo sur sa porte, changement à transmettre (séquence 5, séance 2).",
+        "Peut être trouvée assise par terre après une chute non vue, avec une douleur à la hanche : alerte immédiate, on ne la relève pas seul (séquence 5, séance 4)."
       ]
     },
     {
@@ -87,8 +94,10 @@
       "repris_du_cours": [
         "Comprend les consignes.",
         "Pousse sur les accoudoirs, tient debout avec son aide et pivote elle-même.",
-        "Projet de personnalisation de sa chambre (plan, tri et rangement).", "Se déplace avec un déambulateur et lève difficilement les bras ; veut garder ses photos, sa couture et sa tisane (séquence 6, séance 3).",
-        "Peut tousser soudainement au repas et ne plus pouvoir parler (fausse route), situation d'urgence où l'on alerte selon le protocole (séquence 4, séance 6)."
+        "Projet de personnalisation de sa chambre (plan, tri et rangement).",
+        "Se déplace avec un déambulateur et lève difficilement les bras ; veut garder ses photos, sa couture et sa tisane (séquence 6, séance 3).",
+        "Peut tousser soudainement au repas et ne plus pouvoir parler (fausse route), situation d'urgence où l'on alerte selon le protocole (séquence 4, séance 6).",
+        "Peut montrer une douleur par son comportement : grimace, se tient le dos, refuse de bouger (séquence 5, séance 2)."
       ]
     },
     {
@@ -121,7 +130,9 @@
       "repris_du_cours": [
         "Peut mettre du temps à se lever du fauteuil.",
         "Une rougeur peut apparaître sur une zone d'appui comme le talon, à surveiller.",
-        "Peut manger moins que d'habitude certains jours."
+        "Peut manger moins que d'habitude certains jours.",
+        "Maladie de Parkinson connue de l'équipe : tremblement des mains au repos, gestes lents, petits pas ; a besoin de temps pour se lever et ne doit jamais être tiré (séquence 5, séance 2).",
+        "Peut tenir des propos confus inhabituels, à alerter immédiatement (séquence 5, séance 4)."
       ]
     }
   ]

@@ -1,0 +1,277 @@
+{
+  "id": "m138-karim-surfaces-et-produits",
+  "statut": "brouillon",
+  "titre": "Chambre de M. Karim : chaque surface, son produit",
+  "duree_min": 15,
+  "sequence_requise": "S3",
+  "lieu": "chambre-karim",
+  "personnages": [
+    "joueur",
+    "karim",
+    "ash"
+  ],
+  "competences": [
+    {
+      "code": "C2.2.1",
+      "critere": "Choix du matériel, des produits adaptés et utilisation correcte."
+    },
+    {
+      "code": "CT3.3",
+      "critere": "Application correcte des instructions réglementaires et des protocoles."
+    }
+  ],
+  "situation": "Vous préparez l'entretien de la chambre de M. Karim : un sol PVC, une table stratifiée, une poignée en métal peint, un écran de télévision, une vitre et un fauteuil en tissu. Plusieurs produits sont sur le chariot.",
+  "objectif_eleve": "Identifier chaque surface avant de choisir le produit, lire l'étiquette et la fiche technique, et refuser les gestes qui dégradent ou mettent en danger.",
+  "note_pour_audrey": "Brouillon (phase E, notions manquantes), d'après votre séquence 3, séance 6 (« revêtements, matériaux et produits : choisir sans dégrader ») : surfaces de la situation professionnelle, lexique, lecture d'étiquette (activité 2), propositions dangereuses de la matrice de choix (activité 3) et « Je me teste ». Savoir associé « Revêtements et matériaux » de C2.2.1, jusqu'ici travaillé seulement en entraînement. Complément, hors cours : le flacon à l'étiquette illisible et presque vide (d'après « Je retiens » : signaler une étiquette illisible ou un stock insuffisant).",
+  "etapes": [
+    {
+      "id": "d-abord",
+      "type": "qcm",
+      "consigne": "Julien, ASH, vous demande par quoi vous commencez.",
+      "question": "Avant de choisir un produit, que faites-vous d'abord ?",
+      "options": [
+        {
+          "texte": "J'identifie la surface et je consulte l'étiquette, la fiche technique et le protocole.",
+          "juste": true
+        },
+        {
+          "texte": "Je prends le produit le plus fort, il nettoie tout."
+        },
+        {
+          "texte": "Je prends le produit qui sent le meilleur."
+        }
+      ],
+      "points": {
+        "C2.2.1": 1
+      },
+      "retour": "J'identifie le revêtement et ses propriétés avant de choisir une technique : sinon, je risque de dégrader le matériau."
+    },
+    {
+      "id": "mots",
+      "type": "association",
+      "consigne": "Relier chaque mot à sa définition.",
+      "paires": [
+        {
+          "id": "revetement",
+          "terme": "Revêtement",
+          "definition": "Couche ou matériau constituant la surface à entretenir.",
+          "points": {
+            "C2.2.1": 1
+          }
+        },
+        {
+          "id": "detergent",
+          "terme": "Détergent",
+          "definition": "Produit destiné à décoller et éliminer des salissures selon ses conditions d'emploi.",
+          "points": {
+            "C2.2.1": 1
+          }
+        },
+        {
+          "id": "dd",
+          "terme": "Détergent-désinfectant",
+          "definition": "Produit combinant nettoyage et action désinfectante uniquement dans les conditions validées sur sa fiche.",
+          "points": {
+            "C2.2.1": 1
+          }
+        },
+        {
+          "id": "picto",
+          "terme": "Pictogramme de danger",
+          "definition": "Symbole réglementaire signalant une catégorie de danger chimique.",
+          "points": {
+            "CT3.3": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "surfaces",
+      "type": "tri",
+      "consigne": "Rangez chaque surface de la chambre.",
+      "categories": [
+        {
+          "id": "protocole",
+          "libelle": "Technique habituelle du protocole",
+          "aide": "avec un produit compatible"
+        },
+        {
+          "id": "autorise",
+          "libelle": "Seulement avec une méthode ou un produit explicitement autorisé",
+          "aide": "je vérifie la fiche avant"
+        }
+      ],
+      "elements": [
+        {
+          "id": "pvc",
+          "texte": "Sol PVC",
+          "categorie": "protocole",
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Le protocole du sol s'applique, avec le produit prévu."
+        },
+        {
+          "id": "stratifie",
+          "texte": "Table stratifiée",
+          "categorie": "protocole",
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Technique habituelle, sans abrasif."
+        },
+        {
+          "id": "vitre",
+          "texte": "Vitre",
+          "categorie": "protocole",
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Le produit vitres, selon son étiquette."
+        },
+        {
+          "id": "ecran",
+          "texte": "Écran de télévision",
+          "categorie": "autorise",
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Un écran demande une méthode ou un produit explicitement autorisé."
+        },
+        {
+          "id": "fauteuil",
+          "texte": "Fauteuil en tissu",
+          "categorie": "autorise",
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Le textile demande une méthode ou un produit explicitement autorisé."
+        }
+      ]
+    },
+    {
+      "id": "matrice",
+      "type": "selection",
+      "consigne": "Sur le chariot, des collègues ont laissé des conseils.",
+      "question": "Lesquels appliquez-vous ?",
+      "elements": [
+        {
+          "id": "lavette",
+          "texte": "Utiliser une lavette propre, pliée.",
+          "attendu": true,
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Une lavette propre et pliée : bonne pratique."
+        },
+        {
+          "id": "dilution",
+          "texte": "Respecter la dilution indiquée sur l'étiquette.",
+          "attendu": true,
+          "points": {
+            "CT3.3": 1
+          },
+          "retour": "Le dosage se lit, il ne s'invente pas."
+        },
+        {
+          "id": "epi",
+          "texte": "Porter les protections indiquées par les pictogrammes.",
+          "attendu": true,
+          "points": {
+            "CT3.3": 1
+          },
+          "retour": "Les pictogrammes entraînent les précautions prescrites."
+        },
+        {
+          "id": "melange",
+          "texte": "Mélanger le détergent et le désinfectant pour être plus efficace.",
+          "attendu": false,
+          "points": {
+            "CT3.3": 1
+          },
+          "retour": "Jamais de mélange : c'est dangereux."
+        },
+        {
+          "id": "pulveriser",
+          "texte": "Pulvériser directement le produit sur la télécommande du lit.",
+          "attendu": false,
+          "points": {
+            "CT3.3": 1
+          },
+          "retour": "On ne pulvérise pas directement sur un équipement électrique."
+        },
+        {
+          "id": "double",
+          "texte": "Doubler la dose pour que ce soit plus propre.",
+          "attendu": false,
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Un surdosage n'est pas plus efficace : il peut être dangereux ou abîmer la surface."
+        },
+        {
+          "id": "abrasif",
+          "texte": "Frotter la table stratifiée avec une éponge abrasive.",
+          "attendu": false,
+          "points": {
+            "C2.2.1": 1
+          },
+          "retour": "Un abrasif raye une surface fragile."
+        }
+      ]
+    },
+    {
+      "id": "temps-contact",
+      "type": "qcm",
+      "consigne": "Vous prenez le détergent-désinfectant.",
+      "question": "Où lisez-vous le temps de contact ?",
+      "options": [
+        {
+          "texte": "Sur l'étiquette, la fiche technique et le protocole.",
+          "juste": true
+        },
+        {
+          "texte": "Je l'estime : cinq minutes, c'est toujours suffisant."
+        },
+        {
+          "texte": "Je demande à M. Karim."
+        }
+      ],
+      "points": {
+        "CT3.3": 1
+      },
+      "retour": "Dosage et temps de contact ne s'inventent pas : ils se lisent sur l'étiquette et la fiche."
+    },
+    {
+      "id": "flacon",
+      "type": "decision",
+      "consigne": "Le flacon de détergent-désinfectant a une étiquette à moitié effacée, et il est presque vide.",
+      "question": "Que faites-vous ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "Je ne l'utilise pas, je prends un flacon bien étiqueté s'il y en a un, et je signale l'étiquette illisible et le stock bas.",
+          "points": {
+            "CT3.3": 2
+          },
+          "retour": "Je signale une étiquette illisible ou un stock insuffisant. Aux Glycines, les stocks sont suivis par M. Lemoine, cadre de santé."
+        },
+        {
+          "decision": "agir",
+          "texte": "Je l'utilise quand même : je reconnais la couleur du produit.",
+          "retour": "Sans étiquette lisible, on ne connaît ni le produit, ni son dosage, ni ses dangers."
+        },
+        {
+          "decision": "adapter",
+          "texte": "Je verse le reste dans un autre flacon et je complète avec de l'eau.",
+          "retour": "Transvaser et diluer au hasard est dangereux : le produit n'est plus identifié."
+        }
+      ]
+    }
+  ],
+  "debriefing": [
+    "Pourquoi l'écran et le fauteuil ne s'entretiennent-ils pas comme le sol ?",
+    "Où trouve-t-on le dosage et le temps de contact d'un produit ?",
+    "Quels conseils du chariot étaient dangereux, et pourquoi ?"
+  ]
+}

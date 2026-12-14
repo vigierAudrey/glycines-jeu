@@ -1,0 +1,243 @@
+{
+  "id": "m136-rose-matinee-sans-forcer",
+  "statut": "brouillon",
+  "titre": "La matinée de Mme Rose : ne pas forcer",
+  "duree_min": 15,
+  "sequence_requise": "S4",
+  "lieu": "chambre-rose",
+  "personnages": [
+    "joueur",
+    "rose",
+    "infirmiere"
+  ],
+  "competences": [
+    {
+      "code": "C2.1.3",
+      "critere": "Adaptation des gestes aux capacités et aux besoins de la personne âgée."
+    },
+    {
+      "code": "C2.1.6",
+      "critere": "Fidélité de la transmission des éléments observés."
+    }
+  ],
+  "situation": "Ce matin, Mme Rose veut aller au salon de coiffure. Elle choisit sa tenue et marche avec un déambulateur réglé par un professionnel. Aujourd'hui, ses doigts sont raides, elle annonce une douleur au genou, et un chariot encombre le couloir.",
+  "objectif_eleve": "Adapter l'environnement, le rythme, la communication et le niveau d'aide aux capacités réelles de Mme Rose, sans forcer un mouvement douloureux, puis transmettre des faits sans diagnostic.",
+  "note_pour_audrey": "Brouillon (phase E, notions manquantes), d'après votre séquence 4, séance 1 (« appareil locomoteur : observer et adapter sans diagnostiquer ») : fiches A à D de l'activité 1 (présentées comme des fiches de formation, sans nom de résident), cartes de l'activité 2, plan de la matinée de Mme Rose de l'activité 3. Seule notion de C2.1.3 encore sans mission dans l'aile (arthrose, arthrite, ostéoporose, troubles de l'équilibre). Complément, hors cours : l'ordre des étapes et la question finale sur la douleur au moment de partir (reprise du « Je me teste », question 4).",
+  "etapes": [
+    {
+      "id": "quatre-fiches",
+      "type": "association",
+      "consigne": "Avant de passer chez Mme Rose, vous relisez quatre fiches de formation. La pathologie est déjà indiquée dans le dossier : reliez-la à l'adaptation qui convient.",
+      "paires": [
+        {
+          "id": "arthrose",
+          "terme": "Arthrose connue (raideur au démarrage, douleur en bougeant)",
+          "definition": "Laisser du temps, ne pas forcer l'articulation, proposer l'aide technique prévue.",
+          "points": {
+            "C2.1.3": 1
+          }
+        },
+        {
+          "id": "arthrite",
+          "terme": "Arthrite connue (articulation douloureuse, gonflée, chaude)",
+          "definition": "Respecter la douleur et la fatigue, ne pas mobiliser en force, transmettre une aggravation.",
+          "points": {
+            "C2.1.3": 1
+          }
+        },
+        {
+          "id": "osteoporose",
+          "terme": "Ostéoporose connue (os fragiles)",
+          "definition": "Prévenir les chocs et les chutes, éviter toute traction ou manipulation brusque.",
+          "points": {
+            "C2.1.3": 1
+          }
+        },
+        {
+          "id": "equilibre",
+          "terme": "Trouble de l'équilibre (instabilité, besoin d'appui)",
+          "definition": "Sécuriser le trajet, vérifier les appuis, rester disponible sans tirer la personne.",
+          "points": {
+            "C2.1.3": 1
+          }
+        }
+      ],
+      "retour": "J'adapte le rythme, l'environnement et le niveau d'aide aux capacités réelles. Je ne force jamais un mouvement douloureux."
+    },
+    {
+      "id": "fait-ou-diagnostic",
+      "type": "transmission",
+      "consigne": "Une collègue a noté ces phrases sur la matinée d'une résidente. Lesquelles sont des faits ?",
+      "phrases": [
+        {
+          "id": "genou",
+          "texte": "Genou gonflé.",
+          "nature": "fait",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Ce qui se voit : un fait à transmettre."
+        },
+        {
+          "id": "arthrite-forcee",
+          "texte": "Elle a forcément de l'arthrite.",
+          "nature": "interpretation",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "C'est un diagnostic : l'agent observe et rapporte, il ne confirme pas une pathologie."
+        },
+        {
+          "id": "mur",
+          "texte": "Elle s'appuie au mur pour marcher.",
+          "nature": "fait",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Un fait observé, utile pour l'équipe."
+        },
+        {
+          "id": "petits-pas",
+          "texte": "Elle marche à petits pas.",
+          "nature": "fait",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Un fait observé."
+        },
+        {
+          "id": "paresseuse",
+          "texte": "Elle refuse parce qu'elle est paresseuse.",
+          "nature": "jugement",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "C'est un jugement : il ne se transmet pas."
+        },
+        {
+          "id": "mal-8h15",
+          "texte": "Elle dit avoir mal à 8 h 15.",
+          "nature": "fait",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Ses paroles et l'heure : un fait précis."
+        }
+      ]
+    },
+    {
+      "id": "plan-matinee",
+      "type": "selection",
+      "consigne": "Chez Mme Rose. Ses doigts sont raides, elle annonce une douleur au genou, le chariot est dans le couloir.",
+      "question": "Quelles décisions retenez-vous pour sa matinée ?",
+      "elements": [
+        {
+          "id": "degager",
+          "texte": "Dégager ou faire dégager le chariot du couloir avant de partir.",
+          "attendu": true,
+          "points": {
+            "C2.1.3": 1
+          },
+          "retour": "L'environnement d'abord : un trajet libre limite le risque de chute."
+        },
+        {
+          "id": "chaussures",
+          "texte": "Lui proposer ses chaussures fermées.",
+          "attendu": true,
+          "points": {
+            "C2.1.3": 1
+          },
+          "retour": "Des chaussures adaptées sécurisent la marche."
+        },
+        {
+          "id": "faire-seule",
+          "texte": "La laisser choisir et enfiler sa tenue, en fractionnant les gestes et en respectant son rythme.",
+          "attendu": true,
+          "points": {
+            "C2.1.3": 1
+          },
+          "retour": "Elle réalise ce qu'elle peut : vous respectez ses capacités et son choix."
+        },
+        {
+          "id": "accord",
+          "texte": "Lui demander son accord, expliquer, encourager sans minimiser la douleur.",
+          "attendu": true,
+          "points": {
+            "C2.1.3": 1
+          },
+          "retour": "La communication fait partie de l'adaptation."
+        },
+        {
+          "id": "regler",
+          "texte": "Régler moi-même la hauteur de son déambulateur pour qu'elle aille plus vite.",
+          "attendu": false,
+          "points": {
+            "C2.1.3": 1
+          },
+          "retour": "Le déambulateur a été réglé par un professionnel : vous respectez le matériel prévu."
+        },
+        {
+          "id": "boutonner",
+          "texte": "Boutonner moi-même tous ses vêtements pour gagner du temps.",
+          "attendu": false,
+          "points": {
+            "C2.1.3": 1
+          },
+          "retour": "Faire à sa place lui retire ce qu'elle peut encore faire."
+        },
+        {
+          "id": "rien",
+          "texte": "Lui dire : « Ce n'est rien, ça va passer en marchant. »",
+          "attendu": false,
+          "points": {
+            "C2.1.3": 1
+          },
+          "retour": "On ne minimise pas une douleur annoncée."
+        }
+      ]
+    },
+    {
+      "id": "douleur-depart",
+      "type": "decision",
+      "consigne": "Au moment de partir, Mme Rose s'arrête : « Mon genou me fait plus mal que d'habitude ce matin. »",
+      "question": "Que faites-vous ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "Je ne force pas : je l'installe assise en sécurité, je reporte le trajet et je transmets sa douleur à l'infirmière.",
+          "points": {
+            "C2.1.6": 2,
+            "C2.1.3": 1
+          },
+          "retour": "Une douleur nouvelle avant de marcher : sécuriser, ne pas forcer, appliquer le protocole et transmettre rapidement."
+        },
+        {
+          "decision": "agir",
+          "texte": "Je la soutiens fermement sous le bras pour qu'elle arrive quand même à l'heure.",
+          "retour": "Tirer ou porter une personne douloureuse augmente le risque. La sécurité passe avant l'horaire."
+        },
+        {
+          "decision": "adapter",
+          "texte": "Je lui masse le genou pour la soulager avant de partir.",
+          "retour": "Ce geste n'est pas dans votre rôle. Vous observez et vous transmettez."
+        }
+      ]
+    },
+    {
+      "id": "relais-ide",
+      "type": "relais",
+      "consigne": "Allez transmettre la douleur de Mme Rose au bon professionnel.",
+      "destinataire": "infirmiere",
+      "points": {
+        "C2.1.6": 1
+      },
+      "retour": "Claire, infirmière : « Merci. Vous me dites l'heure, ses mots exacts et ce que vous avez fait : je passe la voir. »",
+      "retour_erreur": "Une douleur nouvelle se transmet à l'infirmière, qui évalue la situation."
+    }
+  ],
+  "debriefing": [
+    "Qu'avez-vous laissé faire à Mme Rose, et pourquoi ?",
+    "Pourquoi « elle a forcément de l'arthrite » ne se transmet-il pas ?",
+    "Que faites-vous si une douleur nouvelle apparaît juste avant un déplacement ?"
+  ]
+}

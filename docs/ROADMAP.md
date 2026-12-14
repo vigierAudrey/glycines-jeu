@@ -159,6 +159,9 @@ Bilan : les 14 compétences ont toutes au moins une mission, mais seulement 31 c
 - [x] **E.2** Niveau confirmé : un niveau compte comme « confirmé » quand il est atteint dans au moins deux missions différentes (D-042). Affiché dans « Mon bilan », le PDF, le tableau de classe (pointillés = à confirmer) et le CSV.
 - [x] **E.3** « 🎯 À travailler ensuite » : en haut de « Mon bilan », trois missions ouvertes du Bloc 2 pas encore faites, pour les compétences les plus fragiles (N1, puis jamais travaillée, N2, puis acquise une seule fois), de préférence sur un critère pas encore évalué.
 - [x] **E.4** Points faibles de la classe : sous le tableau de classe (page enseignante et `suivi.html`), lignes « Acquis » et « Acquis confirmé » par compétence, et les trois compétences à reprendre en priorité.
+- [x] **E.5** Fichiers de bilan (.json) toujours relisibles : tests avec un fichier au format d'avant et un fichier « toutes missions faites » (sous 1 Mo). Test « parcours sans faute » : chaque mission se termine et donne au moins N3.
+- [x] **E.6** Notions du Bloc 2 sans mission dans l'aile (comparaison séances / missions, 14/12/2026) : `m136` appareil locomoteur (S4-01, C2.1.3), `m137` Parkinson, éléments dépressifs et douleur (S5-02, C2.1.6), `m138` revêtements et produits (S3-06, C2.2.1), `m139` urgence, alerte ou suivi (S5-04, C2.1.6). En brouillon.
+- [ ] **E.7** 🧑‍🏫 Relire `m136` à `m139` (jeu avec `?brouillons`, ou page enseignante) et passer leur statut à `valide` : tant qu'elles sont en brouillon, les élèves ne les voient pas.
 
 ## Phase 5 · Extensions
 

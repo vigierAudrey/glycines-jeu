@@ -1,0 +1,244 @@
+{
+  "id": "m137-jeudi-ce-qui-a-change",
+  "statut": "brouillon",
+  "titre": "Jeudi matin : ce qui a changé",
+  "duree_min": 15,
+  "sequence_requise": "S5",
+  "lieu": "couloir",
+  "personnages": [
+    "joueur",
+    "andre",
+    "rose",
+    "denise",
+    "infirmiere"
+  ],
+  "competences": [
+    {
+      "code": "C2.1.6",
+      "critere": "Transmission des informations préoccupantes aux personnes compétentes."
+    },
+    {
+      "code": "CT4.1",
+      "critere": "Intervention et attitude adaptée pour amener la personne âgée à participer aux activités de la vie quotidienne."
+    }
+  ],
+  "situation": "Jeudi matin aux Glycines. M. André met longtemps à se lever pour le repas. Mme Rose ne vient plus à l'atelier chant qu'elle aimait. En fin de matinée, Mme Denise grimace et se tient le dos en s'asseyant.",
+  "objectif_eleve": "Comparer avec l'état habituel de chaque résident, adapter votre façon de faire sans brusquer, et transmettre sans attendre ce qui est préoccupant, avec les mots exacts.",
+  "note_pour_audrey": "Brouillon (phase E, notions manquantes), d'après votre séquence 5, séance 2 (« dépression, troubles neurocognitifs, Alzheimer, Parkinson et douleur ») : portraits de l'activité 1, scènes 2 et 3 de l'activité 2. m11 couvrait déjà Mme Yvette ; cette mission ajoute la maladie de Parkinson, les éléments dépressifs et la douleur. Sujet sensible : la phrase de Mme Rose « Je voudrais m'endormir et ne plus me réveiller » est reprise mot pour mot de votre séance, avec la conduite attendue (écouter, transmettre immédiatement) ; à retirer si vous le jugez trop lourd pour le jeu. Faits ajoutés aux fiches de M. André, Mme Rose, Mme Denise et M. Karim d'après cette séance.",
+  "etapes": [
+    {
+      "id": "portraits",
+      "type": "tri",
+      "consigne": "Ce matin, vous comparez chaque résident avec ce que vous connaissez de lui. Rangez chaque observation.",
+      "categories": [
+        {
+          "id": "changement",
+          "libelle": "Changement à transmettre"
+        },
+        {
+          "id": "habitude",
+          "libelle": "Habituel, rien de nouveau"
+        }
+      ],
+      "elements": [
+        {
+          "id": "yvette",
+          "texte": "Mme Yvette ne reconnaît plus sa chambre depuis lundi, malgré la photo sur sa porte.",
+          "categorie": "changement",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "D'habitude, la photo l'aide : ce changement depuis lundi se transmet."
+        },
+        {
+          "id": "andre",
+          "texte": "M. André a failli tomber en se retournant.",
+          "categorie": "changement",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Un presque-chute se transmet toujours."
+        },
+        {
+          "id": "rose",
+          "texte": "Depuis une semaine, Mme Rose reste dans sa chambre et mange la moitié de ses repas.",
+          "categorie": "changement",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Retrait, appétit modifié qui durent : des éléments à transmettre."
+        },
+        {
+          "id": "denise",
+          "texte": "Mme Denise grimace, se tient le dos et refuse d'aller à la salle à manger.",
+          "categorie": "changement",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "La douleur peut se montrer par le comportement, même sans plainte."
+        },
+        {
+          "id": "karim",
+          "texte": "M. Karim oublie où il a posé sa canne, comme depuis des mois.",
+          "categorie": "habitude",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Rien n'a changé par rapport à d'habitude : pas d'alerte, on continue l'accompagnement prévu."
+        }
+      ]
+    },
+    {
+      "id": "lever-andre",
+      "type": "dialogue",
+      "consigne": "M. André, assis au fauteuil, doit se lever pour aller déjeuner. Ses mains tremblent au repos, ses gestes sont lents.",
+      "interlocuteur": "andre",
+      "replique": "Laissez-moi le temps, ça vient.",
+      "verbal": [
+        {
+          "texte": "Prenez votre temps. Penchez-vous en avant et poussez sur les accoudoirs, je suis à côté de vous.",
+          "confiance": 2,
+          "points": {
+            "CT4.1": 2
+          },
+          "retour": "Vous annoncez le geste et vous le laissez faire selon la méthode apprise."
+        },
+        {
+          "texte": "Allez, on se dépêche, le repas va refroidir.",
+          "confiance": -2,
+          "retour": "Le repas peut attendre ; la chute, non."
+        },
+        {
+          "texte": "Donnez-moi le bras, je vous lève.",
+          "confiance": -1,
+          "retour": "Faire à sa place, et en le tirant, augmente le risque de chute."
+        }
+      ],
+      "paraverbal": [
+        {
+          "texte": "Voix calme, débit lent.",
+          "confiance": 1,
+          "points": {
+            "CT4.1": 1
+          },
+          "retour": "Le calme laisse à M. André le temps dont il a besoin."
+        },
+        {
+          "texte": "Voix pressée.",
+          "confiance": -1,
+          "retour": "La précipitation le met en difficulté."
+        },
+        {
+          "texte": "Voix forte, pour le motiver.",
+          "confiance": -1,
+          "retour": "Parler fort ne l'aide pas à aller plus vite."
+        }
+      ],
+      "non_verbal": [
+        {
+          "texte": "Je me place à côté de lui, l'aide technique prévue à portée, sans le tirer.",
+          "confiance": 1,
+          "points": {
+            "CT4.1": 1
+          },
+          "retour": "Vous sécurisez sans tirer la personne."
+        },
+        {
+          "texte": "Je le prends par le bras pour l'aider à se relever.",
+          "confiance": -2,
+          "retour": "On ne tire jamais une personne qui se lève : risque de chute et de douleur."
+        },
+        {
+          "texte": "Je reste à la porte en regardant l'heure.",
+          "confiance": -1,
+          "retour": "Votre attitude dit « dépêchez-vous » et vous n'êtes pas à portée pour sécuriser."
+        }
+      ]
+    },
+    {
+      "id": "paroles-rose",
+      "type": "decision",
+      "consigne": "Vous passez voir Mme Rose, qui n'est pas venue au chant. Elle vous dit : « À quoi bon, plus rien ne m'intéresse. Je voudrais m'endormir et ne plus me réveiller. »",
+      "question": "Que faites-vous ?",
+      "choix": [
+        {
+          "decision": "alerter",
+          "texte": "Je l'écoute sans juger et je reste un moment avec elle, puis je transmets immédiatement ses paroles exactes à l'infirmière.",
+          "points": {
+            "C2.1.6": 3
+          },
+          "retour": "Des propos sur l'envie de mourir sont transmis immédiatement, mot pour mot, à l'infirmier ou au responsable."
+        },
+        {
+          "decision": "agir",
+          "texte": "Je lui dis de faire un effort et je l'emmène au chant : ça va lui changer les idées.",
+          "retour": "On propose sans forcer. Et ses paroles doivent être transmises tout de suite."
+        },
+        {
+          "decision": "adapter",
+          "texte": "Je lui réponds « Mais non, il ne faut pas dire ça » et je n'en parle à personne pour ne pas l'exposer.",
+          "retour": "Ces paroles ne se gardent pas : elles se transmettent immédiatement au professionnel compétent."
+        }
+      ]
+    },
+    {
+      "id": "transmettre-denise",
+      "type": "transmission",
+      "consigne": "Fin de matinée. Vous préparez la transmission pour Mme Denise.",
+      "phrases": [
+        {
+          "id": "grimace",
+          "texte": "11 h 40 : Mme Denise grimace et se tient le dos en s'asseyant.",
+          "nature": "fait",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "L'heure et les signes observés."
+        },
+        {
+          "id": "refus",
+          "texte": "Elle refuse d'aller à la salle à manger et reste raide sur sa chaise.",
+          "nature": "fait",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Un comportement observé : il peut traduire une douleur."
+        },
+        {
+          "id": "caprice",
+          "texte": "Elle fait un caprice pour ne pas venir manger.",
+          "nature": "jugement",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "C'est un jugement : il ne se transmet pas."
+        },
+        {
+          "id": "bloque",
+          "texte": "Elle s'est sûrement bloqué le dos.",
+          "nature": "interpretation",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "C'est une hypothèse sur la cause : vous décrivez, vous ne concluez pas."
+        }
+      ]
+    },
+    {
+      "id": "relais-ide",
+      "type": "relais",
+      "consigne": "Les paroles de Mme Rose ne peuvent pas attendre. Allez trouver la bonne personne.",
+      "destinataire": "infirmiere",
+      "points": {
+        "C2.1.6": 1
+      },
+      "retour": "Claire, infirmière : « Merci de me le dire tout de suite, avec ses mots. Je vais la voir maintenant. »",
+      "retour_erreur": "Ces paroles se transmettent immédiatement à l'infirmière."
+    }
+  ],
+  "debriefing": [
+    "Pourquoi M. Karim n'appelait-il pas de transmission ce matin ?",
+    "Comment avez-vous aidé M. André à se lever sans le tirer ?",
+    "Pourquoi transmettre tout de suite, et mot pour mot, les paroles de Mme Rose ?"
+  ]
+}

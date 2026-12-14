@@ -562,3 +562,9 @@ Trois lignes par session : ce qui a été fait, ce qui reste à surveiller, la p
 - **Fait** : critères évalués par compétence, niveau « confirmé » (atteint dans deux missions), suggestions « À travailler ensuite » dans « Mon bilan », points faibles de la classe et lignes de synthèse sous les tableaux (page enseignante, `suivi.html`, CSV). Tout est recalculé à partir de la progression : format inchangé, aucune progression perdue. `pnpm verifier` OK, vu à 1280 px et 390 px.
 - **À surveiller** : la règle « deux missions pour confirmer » est un choix par défaut (D-042), facile à changer (`MISSIONS_POUR_CONFIRMER`).
 - **Prochaine tâche** : 3.3 (test avec des élèves, Audrey), puis 5.2 (Bloc 1, en attente des séances).
+
+## 14/12/2026 · Fichiers de bilan et notions manquantes (E.5, E.6)
+
+- **Fait** : tests de compatibilité des fichiers .json d'élèves (ancien format, fichier complet sous 1 Mo) et test « parcours sans faute » sur les 140 missions. Comparaison séances / missions : quatre séances sans mission dans l'aile, d'où `m136` à `m139` (brouillons) et des faits ajoutés aux fiches des résidents d'après S4-01, S5-02 et S5-04. `pnpm verifier` OK (268 + 140 tests), missions ouvertes dans le navigateur à 390 px.
+- **À surveiller** : `m137` reprend mot pour mot une parole sensible de Mme Rose (S5-02). Séances sans mission dans l'aile, volontairement : retours de PFMP, évaluations, remédiation et bilan de la séquence 7 (elles n'apportent pas de notion nouvelle).
+- **Prochaine tâche** : E.7 (relecture par Audrey), puis 3.3 (test avec des élèves).

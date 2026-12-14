@@ -48,3 +48,13 @@ Reste : les « performances attendues » de `bloc2.json` (non citées par les mi
 - **Notions peu travaillées** : protection des majeurs (1 mission), bientraitance (1), socio-esthétique (1), dénutrition (1), prise des repas, continence, habillage (2 à 3).
 
 Plan pour tout couvrir : Phase 4 ter de la feuille de route (T.1 à T.11), d'après les séances correspondantes des cours.
+
+## Comparaison séances / missions (14/12/2026)
+
+Chaque séance des séquences 1 à 7 a été rapprochée des missions dans l'aile (références de séance citées dans `note_pour_audrey`) et des savoirs associés de `bloc2.json`. Les 48 entraînements couvrent déjà une séance chacun (S1 à S6).
+
+- **Séances de contenu sans mission dans l'aile**, maintenant couvertes : S4-01 appareil locomoteur (`m136`), S5-02 Parkinson, éléments dépressifs, douleur (`m137`, en plus de `m11`), S3-06 revêtements et produits (`m138`), S5-04 hiérarchiser et alerter (`m139`).
+- **Séances déjà couvertes de façon générale** : S2-01 à S2-04 (communication, besoins, projet de vie : `m00` à `m02`, `m14`, et la plupart des dialogues), S2-08 et S2-09 (environnement : `m00`, `m17`, `m19`), S5-08 et S6-04 (liens affectifs, stimulation : `m08`, `m24`).
+- **Séances sans mission, volontairement** : retours de PFMP (S3-01, S6-01), évaluations (S2-07, S5-09, S6-05), circuit pratique (S4-08), remédiation et bilan de la séquence 7 (S7-01 à S7-04, S7-06). Elles reprennent des notions déjà travaillées ailleurs.
+- **Savoirs associés** : tous ont maintenant au moins une mission dans l'aile, dont « Pathologies de l'appareil locomoteur », « Pathologies du système nerveux et douleur » et « Revêtements et matériaux », qui n'étaient travaillés qu'en entraînement.
+

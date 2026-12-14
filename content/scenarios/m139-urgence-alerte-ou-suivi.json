@@ -1,0 +1,281 @@
+{
+  "id": "m139-urgence-alerte-ou-suivi",
+  "statut": "brouillon",
+  "titre": "Urgence, alerte ou suivi ?",
+  "duree_min": 15,
+  "sequence_requise": "S5",
+  "lieu": "chambre-yvette",
+  "personnages": [
+    "joueur",
+    "yvette",
+    "infirmiere"
+  ],
+  "competences": [
+    {
+      "code": "C2.1.6",
+      "critere": "Respect des règles éthiques et du protocole."
+    },
+    {
+      "code": "CT3.4",
+      "critere": "Absence de jugement."
+    }
+  ],
+  "situation": "Mercredi matin, vous travaillez dans l'aile B avec une agente remplaçante. Nadia, l'aide-soignante référente, est en réunion. Claire, l'infirmière, est joignable au téléphone de service. Plusieurs choses arrivent dans la matinée.",
+  "objectif_eleve": "Distinguer urgence, alerte non urgente et suivi, alerter à l'oral d'abord en cas d'urgence, et transmettre des faits précis, sans jugement.",
+  "note_pour_audrey": "Brouillon (phase E, notions manquantes), d'après votre séquence 5, séance 4 (« observer, hiérarchiser, alerter et transmettre fidèlement ») : les quatre scènes de la situation, la transmission de M. Karim et l'alerte orale pour Mme Yvette (activité 2), « Je me teste ». La séance se passe au premier étage : la mission la place dans l'aile B (complément, hors cours). La séance précise que M. André est diabétique : ce fait n'est pas repris, la mission dit seulement que ses propos confus sont nouveaux.",
+  "etapes": [
+    {
+      "id": "trier",
+      "type": "tri",
+      "consigne": "Voici la matinée. Rangez chaque situation.",
+      "categories": [
+        {
+          "id": "urgence",
+          "libelle": "Urgence",
+          "aide": "alerte orale immédiate"
+        },
+        {
+          "id": "alerte",
+          "libelle": "Alerte non urgente",
+          "aide": "dans la matinée"
+        },
+        {
+          "id": "suivi",
+          "libelle": "Suivi",
+          "aide": "noter dans l'outil prévu"
+        }
+      ],
+      "elements": [
+        {
+          "id": "chute",
+          "texte": "7 h 40 : Mme Yvette est assise par terre près de son lit. Personne n'a vu la chute.",
+          "categorie": "urgence",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Chute non vue : alerte immédiate, selon le protocole chute."
+        },
+        {
+          "id": "confus",
+          "texte": "9 h : M. André tient des propos confus, alors qu'il est d'habitude précis.",
+          "categorie": "urgence",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Une confusion soudaine et nouvelle est une alerte immédiate."
+        },
+        {
+          "id": "talon",
+          "texte": "10 h : la peau du talon de Mme Rose est rouge.",
+          "categorie": "alerte",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "À transmettre dans la matinée à l'infirmière, sans attendre la fin de la journée."
+        },
+        {
+          "id": "repas",
+          "texte": "8 h : M. Karim n'a pas mangé son petit déjeuner.",
+          "categorie": "suivi",
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "À vérifier et transmettre : on recherche les faits (ce qu'il a dit, laissé, depuis quand)."
+        }
+      ]
+    },
+    {
+      "id": "chute-yvette",
+      "type": "selection",
+      "consigne": "7 h 40, chambre de Mme Yvette. Elle est assise par terre, consciente. Elle dit avoir mal à la hanche droite.",
+      "question": "Que faites-vous ?",
+      "elements": [
+        {
+          "id": "pas-relever",
+          "texte": "Je ne la relève pas seul(e).",
+          "attendu": true,
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Après une chute non vue, on ne relève pas la personne seul."
+        },
+        {
+          "id": "rassurer",
+          "texte": "Je la rassure et je la couvre.",
+          "attendu": true,
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Rassurer et couvrir en attendant l'infirmière."
+        },
+        {
+          "id": "rester",
+          "texte": "Je reste avec elle.",
+          "attendu": true,
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Elle ne reste pas seule."
+        },
+        {
+          "id": "appeler",
+          "texte": "J'appelle immédiatement l'infirmière selon le protocole chute.",
+          "attendu": true,
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "L'alerte orale est immédiate."
+        },
+        {
+          "id": "relever-deux",
+          "texte": "Je la relève vite avec l'agente remplaçante pour la remettre au lit.",
+          "attendu": false,
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "Non : la relever avant l'avis de l'infirmière peut aggraver une blessure."
+        },
+        {
+          "id": "ecrire-dabord",
+          "texte": "J'écris d'abord la transmission, puis j'appelle.",
+          "attendu": false,
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "L'écrit ne retarde jamais l'alerte orale."
+        },
+        {
+          "id": "hanche",
+          "texte": "Je lui dis : « Vous vous êtes cassé la hanche. »",
+          "attendu": false,
+          "points": {
+            "C2.1.6": 1
+          },
+          "retour": "C'est un diagnostic : vous décrivez ce que vous voyez et ce qu'elle dit."
+        }
+      ]
+    },
+    {
+      "id": "appel",
+      "type": "ordre",
+      "consigne": "Vous appelez Claire au téléphone de service. Remettez votre message dans l'ordre (moins d'une minute).",
+      "elements": [
+        {
+          "id": "je-suis",
+          "texte": "Je suis l'élève de l'aile B.",
+          "points": {
+            "C2.1.6": 1
+          }
+        },
+        {
+          "id": "pour",
+          "texte": "Je vous appelle pour Mme Yvette.",
+          "points": {
+            "C2.1.6": 1
+          }
+        },
+        {
+          "id": "observe",
+          "texte": "À 7 h 40, je l'ai trouvée assise par terre près de son lit, personne n'a vu la chute. Elle est consciente, elle dit avoir mal à la hanche droite.",
+          "points": {
+            "C2.1.6": 1
+          }
+        },
+        {
+          "id": "fait",
+          "texte": "Je ne l'ai pas relevée, je l'ai couverte et je reste avec elle.",
+          "points": {
+            "C2.1.6": 1
+          }
+        },
+        {
+          "id": "besoin",
+          "texte": "J'ai besoin que vous veniez.",
+          "points": {
+            "C2.1.6": 1
+          }
+        }
+      ],
+      "retour": "Je suis… · Je vous appelle pour… · J'ai observé… · J'ai fait… · J'ai besoin que… : les faits dans l'ordre, une demande claire, aucun diagnostic."
+    },
+    {
+      "id": "ecrit-karim",
+      "type": "transmission",
+      "consigne": "Plus tard, un collègue vous dit : « M. Karim fait son capricieux, il ne veut pas manger. » Vous allez voir, puis vous préparez la transmission écrite.",
+      "phrases": [
+        {
+          "id": "laisse",
+          "texte": "Mercredi, 8 h 10 : M. Karim a laissé la totalité de son petit déjeuner.",
+          "nature": "fait",
+          "points": {
+            "CT3.4": 1
+          },
+          "retour": "Un fait daté."
+        },
+        {
+          "id": "paroles",
+          "texte": "Il a dit : « Le pain n'a pas de goût, ce n'est pas du vrai pain. »",
+          "nature": "fait",
+          "points": {
+            "CT3.4": 1
+          },
+          "retour": "Ses paroles exactes, entre guillemets."
+        },
+        {
+          "id": "habitude",
+          "texte": "Il mange habituellement tout son repas.",
+          "nature": "fait",
+          "points": {
+            "CT3.4": 1
+          },
+          "retour": "La comparaison avec l'habitude aide l'équipe."
+        },
+        {
+          "id": "capricieux",
+          "texte": "M. Karim fait son capricieux.",
+          "nature": "jugement",
+          "points": {
+            "CT3.4": 2
+          },
+          "retour": "« Capricieux » est un jugement : il ne se recopie pas, on écrit les faits."
+        },
+        {
+          "id": "deprime",
+          "texte": "Il doit être déprimé.",
+          "nature": "interpretation",
+          "points": {
+            "CT3.4": 1
+          },
+          "retour": "Une hypothèse : vous ne concluez pas sur la cause."
+        }
+      ]
+    },
+    {
+      "id": "oral-ou-ecrit",
+      "type": "qcm",
+      "consigne": "Dernière question de Claire.",
+      "question": "En cas d'urgence, une transmission écrite peut-elle remplacer l'alerte orale ?",
+      "options": [
+        {
+          "texte": "Non : j'alerte d'abord à l'oral, puis j'écris la transmission.",
+          "juste": true
+        },
+        {
+          "texte": "Oui, si je l'écris tout de suite."
+        },
+        {
+          "texte": "Oui, si l'équipe lit le logiciel dans la journée."
+        }
+      ],
+      "points": {
+        "C2.1.6": 1
+      },
+      "retour": "Urgence (chute non vue, malaise, confusion soudaine, gêne pour respirer) : alerte orale immédiate selon le protocole ; l'écrit vient après."
+    }
+  ],
+  "debriefing": [
+    "Qu'est-ce qui distingue une urgence d'une alerte non urgente ce matin ?",
+    "Pourquoi ne pas relever Mme Yvette, même à deux ?",
+    "Comment avez-vous transformé « il fait son capricieux » en transmission fidèle ?"
+  ]
+}

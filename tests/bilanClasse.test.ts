@@ -55,4 +55,29 @@ describe('bilans de la classe', () => {
     expect(tableaux[0].synthese).toHaveLength(tableaux[0].competences.length);
     expect(pointsFaibles(tableaux[0]).length).toBeGreaterThan(0);
   });
+
+  // Les fichiers déjà téléchargés par les élèves doivent rester lisibles après chaque mise à jour du jeu (D-038, D-042).
+  it('relit un fichier .json au format d’avant (sans critères ni niveau confirmé)', () => {
+    const ancien = JSON.stringify({
+      jeu: 'Une journée aux Glycines',
+      format: 'bilan-eleve',
+      version: 1,
+      eleve: { prenom: 'Léa', nom: 'Dupont', classe: 'TCAP' },
+      date: '2026-11-24',
+      code_reprise: encoderCode(progression, contenu.missions),
+      progression,
+      bilan: [{ titre: 'Bloc 2', lignes: [{ code: 'CT3.3', intitule: '…', resultats: [], meilleur: 'N3' }] }],
+    });
+    const lu = lireFichierBilan(ancien, contenu.missions);
+    expect('bilan' in lu && lu.bilan.progression).toEqual(progression);
+    expect(lu).not.toHaveProperty('avertissement');
+  });
+
+  it('garde un fichier .json lisible et sous 1 Mo même quand toutes les missions sont faites', () => {
+    const tout = Object.fromEntries(contenu.missions.map((m) => [m.id, Object.fromEntries(m.competences.map((c) => [c.code, 'N2' as const]))]));
+    const texte = bilanEnJson(bilanGlobal(tout, contenu.missions, parties), { prenom: 'Léa', nom: 'Dupont', classe: '' }, '2026-12-14', tout, contenu.missions);
+    expect(texte.length).toBeLessThan(1_000_000);
+    const lu = lireFichierBilan(texte, contenu.missions);
+    expect('bilan' in lu && Object.keys(lu.bilan.progression)).toHaveLength(contenu.missions.length);
+  });
 });
