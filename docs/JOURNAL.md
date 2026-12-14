@@ -586,3 +586,9 @@ Trois lignes par session : ce qui a été fait, ce qui reste à surveiller, la p
 - **Fait** : `m140` à `m150` validées par Audrey. Trois missions hors cours pour les derniers objectifs du module C2 (`m151` à `m153`, brouillons), d'après le Code du travail et le Code de la sécurité sociale : 42 objectifs sur 42 évalués. `pnpm verifier` OK (436 tests).
 - **À surveiller** : règles de droit à revérifier si la loi change (durées du travail des mineurs, tableaux de maladies professionnelles).
 - **Prochaine tâche** : E.11 (relecture par Audrey).
+
+## 14/12/2026 · Validation de m151 à m153 (E.11)
+
+- **Fait** : Audrey valide les trois missions PSE du module C2 ; aucune mission en brouillon. `pnpm verifier` OK.
+- **À surveiller** : règles de droit à revérifier si la loi change.
+- **Prochaine tâche** : 3.3 (test avec des élèves).

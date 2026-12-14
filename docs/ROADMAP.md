@@ -168,7 +168,8 @@ Bilan : les 14 compétences ont toutes au moins une mission, mais seulement 31 c
 - [x] **E.9** 🧑‍🏫 Relire `m140` à `m150` et passer leur statut à `valide`.
   Fait : validées par Audrey le 14/12/2026.
 - [x] **E.10** PSE : les trois derniers objectifs du module C2, à la demande d'Audrey même s'ils ne sont pas dans ses séances : `m151` (enjeux de la santé et sécurité au travail), `m152` (accident du travail, accident de trajet, maladie professionnelle), `m153` (jeunes travailleurs de moins de 18 ans), d'après le Code du travail et le Code de la sécurité sociale (articles cités dans `note_pour_audrey`). Les 42 objectifs du programme PSE sont maintenant évalués.
-- [ ] **E.11** 🧑‍🏫 Relire `m151` à `m153` (règles de droit hors cours) et passer leur statut à `valide`.
+- [x] **E.11** 🧑‍🏫 Relire `m151` à `m153` (règles de droit hors cours) et passer leur statut à `valide`.
+  Fait : validées par Audrey le 14/12/2026.
 
 ## Phase 5 · Extensions
 
