@@ -161,7 +161,8 @@ Bilan : les 14 compétences ont toutes au moins une mission, mais seulement 31 c
 - [x] **E.4** Points faibles de la classe : sous le tableau de classe (page enseignante et `suivi.html`), lignes « Acquis » et « Acquis confirmé » par compétence, et les trois compétences à reprendre en priorité.
 - [x] **E.5** Fichiers de bilan (.json) toujours relisibles : tests avec un fichier au format d'avant et un fichier « toutes missions faites » (sous 1 Mo). Test « parcours sans faute » : chaque mission se termine et donne au moins N3.
 - [x] **E.6** Notions du Bloc 2 sans mission dans l'aile (comparaison séances / missions, 14/12/2026) : `m136` appareil locomoteur (S4-01, C2.1.3), `m137` Parkinson, éléments dépressifs et douleur (S5-02, C2.1.6), `m138` revêtements et produits (S3-06, C2.2.1), `m139` urgence, alerte ou suivi (S5-04, C2.1.6). En brouillon.
-- [ ] **E.7** 🧑‍🏫 Relire `m136` à `m139` (jeu avec `?brouillons`, ou page enseignante) et passer leur statut à `valide` : tant qu'elles sont en brouillon, les élèves ne les voient pas.
+- [x] **E.7** 🧑‍🏫 Relire `m136` à `m139` (jeu avec `?brouillons`, ou page enseignante) et passer leur statut à `valide` : tant qu'elles sont en brouillon, les élèves ne les voient pas.
+  Fait : validées par Audrey le 14/12/2026.
 
 ## Phase 5 · Extensions
 

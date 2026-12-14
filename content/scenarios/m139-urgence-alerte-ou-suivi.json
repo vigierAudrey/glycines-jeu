@@ -1,6 +1,6 @@
 {
   "id": "m139-urgence-alerte-ou-suivi",
-  "statut": "brouillon",
+  "statut": "valide",
   "titre": "Urgence, alerte ou suivi ?",
   "duree_min": 15,
   "sequence_requise": "S5",
