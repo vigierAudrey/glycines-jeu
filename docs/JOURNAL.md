@@ -556,3 +556,9 @@ Trois lignes par session : ce qui a été fait, ce qui reste à surveiller, la p
 - **Fait** : serveur PocketBase (`serveur/` : base, règles d'accès, contrôle de version, déploiement Caddy et Docker), connexion élève et synchronisation (`src/ui/compte.ts`, `src/regles/compte.ts`), page `suivi.html` (création des comptes et cartes, nouveau mot de passe, import des anciens bilans, niveaux par compétence), publication vers la branche `en-ligne`. `pnpm verifier` OK (14 tests de plus), droits d'accès 20/20, parcours complet dans Chromium 14/14 (élèves fictifs), vu à 390 px et 1280 px.
 - **À surveiller** : liste de classe reçue avec 20 élèves (ordre alphabétique, s'arrête à la lettre P) : la suite est peut-être coupée. Prévenir l'établissement (données d'élèves). Les ordinateurs du lycée : penser à « Se déconnecter » en fin de séance.
 - **Prochaine tâche** : reprendre la feuille de route (5.2 Bloc 1, en attente des séances).
+
+## 14/12/2026 · Mieux évaluer le Bloc 2 (phase E, D-042)
+
+- **Fait** : critères évalués par compétence, niveau « confirmé » (atteint dans deux missions), suggestions « À travailler ensuite » dans « Mon bilan », points faibles de la classe et lignes de synthèse sous les tableaux (page enseignante, `suivi.html`, CSV). Tout est recalculé à partir de la progression : format inchangé, aucune progression perdue. `pnpm verifier` OK, vu à 1280 px et 390 px.
+- **À surveiller** : la règle « deux missions pour confirmer » est un choix par défaut (D-042), facile à changer (`MISSIONS_POUR_CONFIRMER`).
+- **Prochaine tâche** : 3.3 (test avec des élèves, Audrey), puis 5.2 (Bloc 1, en attente des séances).

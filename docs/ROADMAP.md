@@ -153,6 +153,13 @@ Bilan : les 14 compétences ont toutes au moins une mission, mais seulement 31 c
 - [x] **T.11** Critères communs de C2.1.2 à C2.1.5 encore jamais cités (relation privilégiée et sécurisante, bien-être, pudeur, adaptation des gestes) : à répartir dans les missions T.4 à T.7.
   Fait : critères ajoutés à `m125` et `m129` (déjà travaillés dans leurs étapes), et deux missions : `m134` (lever de Mme Denise sans la porter, C2.1.3) et `m135` (coucher de M. Karim, pudeur et gestes adaptés, C2.1.2). Les 71 critères du Bloc 2 sont maintenant cités.
 
+## Phase E · Mieux évaluer le Bloc 2 (demande du 14/12/2026)
+
+- [x] **E.1** Critères évalués : dans « Mon bilan », chaque compétence montre ses critères officiels, ceux déjà évalués et leur niveau (« Critères évalués : 3 sur 7 »). Aussi sur le PDF.
+- [x] **E.2** Niveau confirmé : un niveau compte comme « confirmé » quand il est atteint dans au moins deux missions différentes (D-042). Affiché dans « Mon bilan », le PDF, le tableau de classe (pointillés = à confirmer) et le CSV.
+- [x] **E.3** « 🎯 À travailler ensuite » : en haut de « Mon bilan », trois missions ouvertes du Bloc 2 pas encore faites, pour les compétences les plus fragiles (N1, puis jamais travaillée, N2, puis acquise une seule fois), de préférence sur un critère pas encore évalué.
+- [x] **E.4** Points faibles de la classe : sous le tableau de classe (page enseignante et `suivi.html`), lignes « Acquis » et « Acquis confirmé » par compétence, et les trois compétences à reprendre en priorité.
+
 ## Phase 5 · Extensions
 
 - [x] **5.1** PSE du CAP (thématique C, la plus proche du métier en EHPAD), en sous-tâches :

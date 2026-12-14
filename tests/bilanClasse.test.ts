@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bilanGlobal } from '../src/regles/bilanGlobal';
-import { ajouterBilan, classeEnCsv, lireFichierBilan, lireLigneCode, tableauxClasse } from '../src/regles/bilanClasse';
+import { ajouterBilan, classeEnCsv, pointsFaibles, lireFichierBilan, lireLigneCode, tableauxClasse } from '../src/regles/bilanClasse';
 import { bilanEnJson } from '../src/regles/exportBilan';
 import { encoderCode } from '../src/regles/sauvegarde';
 import { lireContenuDepuisDisque } from '../tools/valider-contenu';
@@ -51,5 +51,8 @@ describe('bilans de la classe', () => {
     expect(tableaux[0].lignes[0].missionsFaites).toBe(1);
     expect(tableaux[0].lignes[0].niveaux.filter(Boolean).length).toBeGreaterThan(0);
     expect(classeEnCsv(tableaux)).toContain('"Dupont";"Léa";"TCAP";"2026-11-24";"1"');
+    expect(classeEnCsv(tableaux)).toContain('Classe : acquis confirmé');
+    expect(tableaux[0].synthese).toHaveLength(tableaux[0].competences.length);
+    expect(pointsFaibles(tableaux[0]).length).toBeGreaterThan(0);
   });
 });

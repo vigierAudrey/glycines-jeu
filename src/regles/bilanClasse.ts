@@ -65,7 +65,25 @@ export function ajouterBilan(liste: BilanEleve[], nouveau: BilanEleve): BilanEle
 export interface TableauClasse {
   titre: string;
   competences: { code: string; intitule: string }[];
-  lignes: { eleve: Eleve; date: string; missionsFaites: number; niveaux: (Niveau | undefined)[] }[];
+  lignes: { eleve: Eleve; date: string; missionsFaites: number; niveaux: (Niveau | undefined)[]; confirmes: (Niveau | undefined)[] }[];
+  synthese: SyntheseCompetence[]; // une case par compétence, dans le même ordre
+}
+
+/** Où en est la classe sur une compétence (pour repérer les points faibles à reprendre en cours). */
+export interface SyntheseCompetence {
+  code: string;
+  travaillee: number; // élèves qui ont au moins un niveau
+  acquise: number; // élèves avec N3 ou N4 au moins une fois
+  confirmee: number; // élèves avec N3 ou N4 confirmé (au moins deux missions)
+}
+
+const acquis = (n?: Niveau) => n === 'N3' || n === 'N4';
+
+/** Compétences à reprendre en priorité : les plus travaillées sans être acquises, puis les jamais travaillées. */
+export function pointsFaibles(t: TableauClasse, combien = 3): SyntheseCompetence[] {
+  if (t.lignes.length === 0) return [];
+  const part = (s: SyntheseCompetence) => (s.travaillee === 0 ? 2 : s.acquise / s.travaillee);
+  return [...t.synthese].filter((s) => s.acquise < t.lignes.length).sort((a, b) => part(a) - part(b) || b.travaillee - a.travaillee).slice(0, combien);
 }
 
 /** Un tableau par partie (Bloc 2, PSE) : une ligne par élève, une colonne par compétence (meilleur niveau obtenu). */
@@ -84,7 +102,17 @@ export function tableauxClasse(
       // Missions de cette partie terminées par l'élève (une mission compte une fois, même si elle vise plusieurs compétences).
       missionsFaites: new Set(p[i].lignes.flatMap((l) => l.resultats.map((r) => r.mission))).size,
       niveaux: p[i].lignes.map((l) => l.meilleur),
+      confirmes: p[i].lignes.map((l) => l.confirme),
     })),
+    synthese: referentiel.competences.map((c, j) => {
+      const lignes = calcules.map(({ parties: p }) => p[i].lignes[j]);
+      return {
+        code: c.code,
+        travaillee: lignes.filter((l) => l.meilleur).length,
+        acquise: lignes.filter((l) => acquis(l.meilleur)).length,
+        confirmee: lignes.filter((l) => acquis(l.confirme)).length,
+      };
+    }),
   }));
 }
 
@@ -94,7 +122,11 @@ export function classeEnCsv(tableaux: TableauClasse[]): string {
   for (const t of tableaux) {
     lignes.push([t.titre]);
     lignes.push(['Nom', 'Prénom', 'Classe', 'Date du bilan', 'Missions faites', ...t.competences.map((c) => `${c.code} ${c.intitule}`)]);
-    for (const l of t.lignes) lignes.push([l.eleve.nom, l.eleve.prenom, l.eleve.classe, l.date, String(l.missionsFaites), ...l.niveaux.map((n) => n ?? '')]);
+    for (const l of t.lignes) lignes.push([l.eleve.nom, l.eleve.prenom, l.eleve.classe, l.date, String(l.missionsFaites), ...l.niveaux.map((n, j) => (n ? `${n}${l.confirmes[j] === n ? '' : ' (à confirmer)'}` : ''))]);
+    if (t.lignes.length) {
+      lignes.push(['Classe : acquis (N3 ou N4)', '', '', '', '', ...t.synthese.map((s) => `${s.acquise}/${t.lignes.length}`)]);
+      lignes.push(['Classe : acquis confirmé', '', '', '', '', ...t.synthese.map((s) => `${s.confirmee}/${t.lignes.length}`)]);
+    }
     lignes.push([]);
   }
   return '﻿' + lignes.map((l) => l.map(cellule).join(';')).join('\r\n') + '\r\n';

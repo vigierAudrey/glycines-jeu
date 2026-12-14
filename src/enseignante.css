@@ -76,6 +76,10 @@ a.petit { display: inline-flex; align-items: center; color: inherit; text-decora
 .niveau--N2 { background: #a35f12; }
 .niveau--N3 { background: #2f7d4f; }
 .niveau--N4 { background: #7b5ea7; }
+.niveau--a-confirmer { opacity: .75; outline: 2px dashed currentColor; outline-offset: -3px; }
+.tableau-classe tfoot th, .tableau-classe tfoot td { background: #f6f0fa; font-size: .85rem; }
+.tableau-classe tfoot th { text-align: left; position: sticky; left: 0; }
+.points-faibles { background: #fff6e6; border-left: 4px solid #a35f12; padding: 8px 10px; border-radius: 6px; }
 .legende summary { font-weight: 600; font-size: 0.9rem; }
 @media print {
   .bilans-classe { display: none; }

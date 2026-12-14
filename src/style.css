@@ -515,6 +515,14 @@ html, body {
 .un-seul .rangee-boutons--export { margin-top: 4px; }
 .identite-bilan input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
 .bilan__detail { display: block; font-size: .85rem; opacity: .8; margin-top: 2px; }
+.bilan__etat { display: block; font-size: .85rem; margin-top: 2px; }
+.bilan__criteres { margin-top: 4px; font-size: .85rem; }
+.bilan__criteres summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: #5b3a7a; }
+.bilan__criteres ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.bilan__criteres li { display: flex; gap: 8px; align-items: flex-start; }
+.bilan__criteres .badge, .bilan__criteres .bilan__vide { flex: 0 0 auto; min-width: 64px; text-align: center; }
+.a-travailler { margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; background: #f6f0fa; }
+.a-travailler h3 { margin-top: 0; }
 
 /* Q.1 : choisir les missions du Bloc 2 par type d'action (familles du référentiel) */
 .familles { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }

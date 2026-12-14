@@ -10,7 +10,7 @@
 import './enseignante.css';
 import './suivi.css';
 import { chargerContenu } from './contenu/charger';
-import { classeEnCsv, lireFichierBilan, tableauxClasse, type BilanEleve, type TableauClasse } from './regles/bilanClasse';
+import { classeEnCsv, lireFichierBilan, pointsFaibles, tableauxClasse, type BilanEleve, type TableauClasse } from './regles/bilanClasse';
 import { fabriquerIdentifiants, fusionner, lireDonnees, lireLigneEleve, motDePasseSimple, trouverCompte, type DonneesEnLigne } from './regles/compte';
 
 const contenu = chargerContenu();
@@ -243,7 +243,10 @@ function sectionEleves(visibles: CompteEleve[]) {
 }
 
 function sectionNiveaux(tableaux: TableauClasse[]) {
-  const niveau = (n?: string) => (n ? h('span', { class: `niveau niveau--${n}` }, n) : h('span', { class: 'meta' }, '·'));
+  const niveau = (n?: string, confirme?: string) =>
+    n
+      ? h('span', { class: `niveau niveau--${n}${confirme === n ? '' : ' niveau--a-confirmer'}`, title: confirme === n ? 'Confirmé dans au moins deux missions' : 'Atteint dans une seule mission : à confirmer' }, n)
+      : h('span', { class: 'meta' }, '·');
   return h(
     'section',
     { class: 'bilans-classe' },
@@ -257,12 +260,29 @@ function sectionNiveaux(tableaux: TableauClasse[]) {
           'table',
           { class: 'tableau-classe' },
           h('thead', {}, h('tr', {}, h('th', {}, 'Élève'), h('th', {}, 'Missions faites'), t.competences.map((c) => h('th', { title: c.intitule }, c.code)))),
-          h('tbody', {}, t.lignes.map((l) => h('tr', {}, h('th', {}, `${l.eleve.nom} ${l.eleve.prenom}`), h('td', {}, l.missionsFaites), l.niveaux.map((n) => h('td', {}, niveau(n)))))),
+          h('tbody', {}, t.lignes.map((l) => h('tr', {}, h('th', {}, `${l.eleve.nom} ${l.eleve.prenom}`), h('td', {}, l.missionsFaites), l.niveaux.map((n, j) => h('td', {}, niveau(n, l.confirmes[j])))))),
+          h(
+            'tfoot',
+            {},
+            h('tr', {}, h('th', {}, 'Acquis (N3 ou N4)'), h('td', {}), t.synthese.map((x) => h('td', {}, `${x.acquise}/${t.lignes.length}`))),
+            h('tr', {}, h('th', {}, 'Acquis confirmé'), h('td', {}), t.synthese.map((x) => h('td', {}, `${x.confirmee}/${t.lignes.length}`))),
+          ),
         ),
       ),
+      pointsFaibles(t).length
+        ? h(
+            'p',
+            { class: 'points-faibles' },
+            '🎯 ',
+            h('strong', {}, 'À reprendre en classe en priorité : '),
+            pointsFaibles(t)
+              .map((x) => `${x.code} (${x.travaillee ? `acquis par ${x.acquise} sur ${x.travaillee} qui l'ont travaillée` : 'jamais travaillée'})`)
+              .join(' · '),
+          )
+        : null,
       h('details', { class: 'legende' }, h('summary', {}, 'Que veulent dire les codes ?'), h('ul', {}, t.competences.map((c) => h('li', {}, h('strong', {}, c.code), ` ${c.intitule}`)))),
     ]),
-    h('p', { class: 'meta' }, 'Meilleur niveau obtenu dans le jeu, toutes missions confondues. « · » : compétence pas encore travaillée.'),
+    h('p', { class: 'meta' }, 'Meilleur niveau obtenu dans le jeu, toutes missions confondues. Niveau en pointillés : atteint dans une seule mission, pas encore confirmé (il faut deux missions). « · » : compétence pas encore travaillée.'),
   );
 }
 

@@ -245,3 +245,10 @@ On ne redessine que si la vue change (batterie des téléphones). Les étiquette
 - **Progression** : toujours gardée dans le navigateur (clé `glycines-progression-v1` inchangée), et en plus sur le compte. Fusion entre appareils : pour chaque mission, la plus récente gagne (nouvelle clé `glycines-dates-v1`), rien n'est retiré. Ordinateur partagé : à la déconnexion, la progression de l'appareil est effacée ; un appareil qui garde des missions jouées sans compte demande « Est-ce toi ? ». Les anciens codes et fichiers de bilan marchent toujours : l'élève les reprend une fois, ou Audrey dépose tous les .json dans `suivi.html` (rangés par prénom et nom).
 - **Données personnelles** : prénom, nom, classe et niveaux, sur un serveur en Allemagne. Le jeu en ligne n'est plus « sans donnée personnelle » : à signaler à l'établissement, et supprimer les comptes en fin d'année. Le code ne contient aucun nom d'élève réel (dépôt public).
 - **Publication** : inchangée, seulement à la main (« Run workflow ») ; elle met aussi à jour la branche `en-ligne` que le serveur relit.
+
+## D-042 · Un niveau « confirmé » quand il est atteint dans deux missions · 14/12/2026
+
+- **Demande d'Audrey** : améliorer le travail et l'évaluation des compétences du Bloc 2.
+- **Constat** : « Mon bilan » gardait le meilleur niveau, toutes missions confondues : une seule réussite suffisait pour afficher « Acquis », et on ne voyait pas quels critères officiels avaient été évalués.
+- **Décision** : le meilleur niveau reste affiché, mais on ajoute (1) les critères officiels de chaque compétence, évalués ou non ; (2) un niveau « confirmé » = le plus haut niveau atteint dans au moins deux missions différentes (le CAP évalue en situation, plusieurs fois) ; (3) trois missions conseillées ensuite pour l'élève ; (4) les points faibles de la classe pour l'enseignante. Les entraînements comptent comme des missions.
+- **Choix** : rien de nouveau n'est stocké, tout est recalculé à partir de la progression (D-038 respectée). Le nombre de missions pour confirmer se change dans `src/regles/bilanGlobal.ts` (`MISSIONS_POUR_CONFIRMER`).

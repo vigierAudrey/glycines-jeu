@@ -15,7 +15,7 @@ import { tirerVariante } from '../regles/variantes';
 import type { Rappel } from '../regles/consequences';
 import { comparerEstimation, PHRASES_ECART } from '../regles/positionnement';
 import { decouperAvecLexique } from '../regles/lexique';
-import { bilanGlobal } from '../regles/bilanGlobal';
+import { aTravaillerEnsuite, bilanGlobal, type LigneBilan } from '../regles/bilanGlobal';
 import { encoderCode } from '../regles/sauvegarde';
 import { bilanEnCsv, bilanEnJson, nomDeFichier, type Eleve } from '../regles/exportBilan';
 import type { Progression } from '../regles/sauvegarde';
@@ -794,6 +794,30 @@ export function monterMissions(racine: HTMLElement, theatre: Theatre, contenu: C
     N4: 'Maîtrisé et transféré',
   };
   const badge = (n?: Niveau) => (n ? `<span class="badge badge--niveau badge--${n}">${n}</span>` : '<span class="bilan__vide">pas encore</span>');
+  // Phrase courte sur la solidité du niveau (D-042).
+  const etatConfirmation = (l: LigneBilan) =>
+    l.confirme && l.confirme === l.meilleur ? `✔ ${l.meilleur} confirmé (plusieurs missions)`
+    : l.confirme ? `${l.meilleur} une fois, ${l.confirme} confirmé : refaites une mission pour confirmer ${l.meilleur}`
+    : `${l.meilleur} dans une seule mission : à confirmer dans une autre situation`;
+  // « À travailler ensuite » : trois missions ouvertes du Bloc 2, pour les compétences les plus fragiles.
+  const suggestionsHtml = () => {
+    const progression = liens.progression?.() ?? {};
+    const bloc2 = partiesBilan()[0];
+    const visibles = missionsAMontrer(contenu.missions, liens.avecBrouillons).filter((m) => m.discipline !== 'PSE');
+    const sequenceVue = liens.sequenceVue();
+    const liste = aTravaillerEnsuite(bloc2, progression, visibles, (m) => liens.modeClasse || estDebloquee(m, sequenceVue));
+    if (!liste.length) return '';
+    return `
+      <section class="a-travailler">
+        <h3>🎯 À travailler ensuite (Bloc 2)</h3>
+        <ul class="liste-missions">${liste.map((x) => `
+          <li><button type="button" class="carte-mission" data-mission="${echapper(x.mission.id)}">
+            <strong>${echapper(x.mission.titre)}</strong>
+            <span>${echapper(x.code)} · ${echapper(x.raison)} · ${x.mission.duree_min} min</span>
+          </button></li>`).join('')}
+        </ul>
+      </section>`;
+  };
   const ouvrirBilan = () => {
     const parties = partiesBilan();
     const codeActuel = liens.progression ? encoderCode(liens.progression(), contenu.missions) : '';
@@ -832,7 +856,8 @@ export function monterMissions(racine: HTMLElement, theatre: Theatre, contenu: C
           <li><span class="badge badge--niveau badge--${n}">${n}</span>
             <span><strong>${SENS_NIVEAU[n]}</strong> · ${echapper(contenu.referentiel.niveaux[n])}</span></li>`).join('')}
       </ul>
-      <p class="indice">N4 ne s'obtient que dans les missions de transfert (situation nouvelle). Ci-dessous : le meilleur niveau obtenu pour chaque compétence, et le détail par mission. Gardé sur cet appareil seulement.</p>
+      <p class="indice">N4 ne s'obtient que dans les missions de transfert (situation nouvelle). Ci-dessous : le meilleur niveau obtenu pour chaque compétence. Un niveau est <strong>confirmé ✔</strong> quand vous l'avez atteint dans au moins deux missions différentes : une seule réussite peut être un hasard. Touchez « Critères » pour voir ce qui a déjà été évalué.</p>
+      ${suggestionsHtml()}
       ${parties.map((p) => `
         <h3>${echapper(p.titre)}</h3>
         <ul class="bilan">
@@ -840,7 +865,12 @@ export function monterMissions(racine: HTMLElement, theatre: Theatre, contenu: C
             <li class="bilan__ligne">
               ${badge(l.meilleur)}
               <span><strong>${echapper(l.code)}</strong> ${echapper(l.intitule)}
+                ${l.meilleur ? `<span class="bilan__etat">${etatConfirmation(l)}</span>` : ''}
                 ${l.resultats.length ? `<span class="bilan__detail">${l.resultats.map((r) => `${echapper(r.titre)} : ${r.niveau}`).join(' · ')}</span>` : ''}
+                <details class="bilan__criteres">
+                  <summary>Critères évalués : ${l.criteres.filter((c) => c.missions > 0).length} sur ${l.criteres.length}</summary>
+                  <ul>${l.criteres.map((c) => `<li>${c.meilleur ? `<span class="badge badge--niveau badge--${c.meilleur}">${c.meilleur}</span>` : '<span class="bilan__vide">pas encore</span>'} ${echapper(c.texte)}</li>`).join('')}</ul>
+                </details>
               </span>
             </li>`).join('')}
         </ul>`).join('')}`);
@@ -905,11 +935,12 @@ export function monterMissions(racine: HTMLElement, theatre: Theatre, contenu: C
       ${parties.map((p) => `
         <h2>${echapper(p.titre)}</h2>
         <table>
-          <thead><tr><th>Compétence</th><th>Missions et critère officiel évalué</th><th>Meilleur niveau</th></tr></thead>
+          <thead><tr><th>Compétence</th><th>Missions et critère officiel évalué</th><th>Meilleur niveau</th><th>Confirmé (2 missions)</th></tr></thead>
           <tbody>${p.lignes.map((l) => `
             <tr><td><strong>${echapper(l.code)}</strong><br>${echapper(l.intitule)}</td>
                 <td>${l.resultats.length ? `<ul>${l.resultats.map((r) => `<li>${echapper(r.titre)} : <strong>${r.niveau}</strong><br><small>${echapper(r.critere)}</small></li>`).join('')}</ul>` : '<em>Pas encore travaillée dans le jeu.</em>'}</td>
-                <td><strong>${l.meilleur ?? '…'}</strong></td></tr>`).join('')}
+                <td><strong>${l.meilleur ?? '…'}</strong><br><small>${l.criteres.filter((c) => c.missions > 0).length}/${l.criteres.length} critères</small></td>
+                <td>${l.confirme ? `<strong>${l.confirme}</strong>` : '…'}</td></tr>`).join('')}
           </tbody>
         </table>`).join('')}
       <h2>Mon commentaire</h2>

@@ -9,7 +9,7 @@ import { chargerContenu } from './contenu/charger';
 import type { Etape, Mission, Option, Points } from './contenu/types';
 import { dansFamille, SEQUENCES } from './regles/deblocage';
 import { NOMS_NATURE, pointsMaxMission } from './regles/mission';
-import { ajouterBilan, classeEnCsv, lireFichierBilan, lireLigneCode, nomAffiche, tableauxClasse, type BilanEleve } from './regles/bilanClasse';
+import { ajouterBilan, classeEnCsv, lireFichierBilan, lireLigneCode, nomAffiche, pointsFaibles, tableauxClasse, type BilanEleve } from './regles/bilanClasse';
 import { echapper } from './ui/echapper';
 
 const contenu = chargerContenu();
@@ -234,14 +234,19 @@ function afficherClasse() {
           <tbody>${t.lignes.map((l) => `
             <tr><th>${echapper(nomAffiche(l.eleve))}${l.eleve.classe ? ` <span class="meta">${echapper(l.eleve.classe)}</span>` : ''}${l.date ? `<br><span class="meta">${echapper(new Date(l.date).toLocaleDateString('fr-FR'))}</span>` : ''}</th>
               <td>${l.missionsFaites}</td>
-              ${l.niveaux.map((n) => `<td>${n ? `<span class="niveau niveau--${n}">${n}</span>` : '<span class="meta">·</span>'}</td>`).join('')}</tr>`).join('')}
+              ${l.niveaux.map((n, j) => `<td>${n ? `<span class="niveau niveau--${n}${l.confirmes[j] === n ? '' : ' niveau--a-confirmer'}" title="${l.confirmes[j] === n ? 'Confirmé dans au moins deux missions' : 'Atteint dans une seule mission : à confirmer'}">${n}</span>` : '<span class="meta">·</span>'}</td>`).join('')}</tr>`).join('')}
           </tbody>
+          <tfoot>
+            <tr><th>Acquis (N3 ou N4)</th><td></td>${t.synthese.map((x) => `<td>${x.acquise}/${t.lignes.length}</td>`).join('')}</tr>
+            <tr><th>Acquis confirmé</th><td></td>${t.synthese.map((x) => `<td>${x.confirmee}/${t.lignes.length}</td>`).join('')}</tr>
+          </tfoot>
         </table>
       </div>
+      ${pointsFaibles(t).length ? `<p class="points-faibles">🎯 <strong>À reprendre en classe en priorité :</strong> ${pointsFaibles(t).map((x) => `<span title="${echapper(t.competences.find((c) => c.code === x.code)?.intitule ?? '')}">${echapper(x.code)}</span> (${x.travaillee ? `acquis par ${x.acquise} sur ${x.travaillee} qui l'ont travaillée` : 'jamais travaillée'})`).join(' · ')}</p>` : ''}
       <details class="legende"><summary>Que veulent dire les codes ?</summary>
         <ul>${t.competences.map((c) => `<li><strong>${echapper(c.code)}</strong> ${echapper(c.intitule)}</li>`).join('')}</ul>
       </details>`).join('')}
-    <p class="meta">Meilleur niveau obtenu dans le jeu, toutes missions confondues. « · » : compétence pas encore travaillée.</p>`;
+    <p class="meta">Meilleur niveau obtenu dans le jeu, toutes missions confondues. Niveau en pointillés : atteint dans une seule mission, pas encore confirmé (il faut deux missions). « · » : compétence pas encore travaillée.</p>`;
 }
 
 function ajouterLectures(lectures: { origine: string; lecture: ReturnType<typeof lireLigneCode> }[]) {
